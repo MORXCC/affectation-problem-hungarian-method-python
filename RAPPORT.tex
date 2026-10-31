@@ -1,0 +1,415 @@
+
+\documentclass[12pt,a4paper,oneside]{report}
+
+
+%↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Packages↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{csquotes}
+%↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Packages↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
+\usepackage{listings}
+\usepackage{xcolor}
+
+\lstdefinestyle{clean}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue!70!black}\bfseries,
+  commentstyle=\color{green!40!black}\itshape,
+  stringstyle=\color{red!60!black},
+  backgroundcolor=\color{black!4},
+  numbers=left, numberstyle=\tiny\color{gray}, numbersep=8pt,
+  frame=single, rulecolor=\color{black!20},
+  xleftmargin=1.5em, framexleftmargin=1.5em,
+  breaklines=true, tabsize=4, showstringspaces=false,
+  captionpos=b,
+  literate={é}{{\'e}}1 {è}{{\`e}}1 {ê}{{\^e}}1 {à}{{\`a}}1 {ç}{{\c c}}1 {É}{{\'E}}1
+}
+\lstset{style=clean}
+\renewcommand{\lstlistingname}{Code source}
+%↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Réglages↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
+\geometry{
+    top=2cm,
+    bottom=2.5cm,
+    left=2.5cm,
+    right=2.5cm
+}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=,
+    citecolor=,
+    urlcolor=blue,
+    pdftitle={Rapport de projet},
+    pdfauthor={MORO Ahmed}
+}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+
+%\fancyhead[C]{\small Rapport de projet}
+%\fancyhead[R]{\small ENSAO}
+\fancyfoot[C]{\thepage}
+
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\bfseries,
+    commentstyle=\itshape,
+    stringstyle=,
+    numbers=left,
+    numberstyle=\tiny,
+    breaklines=true,
+    frame=single,
+    captionpos=b
+}
+%↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Réglages↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
+
+\begin{document}
+
+%↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Première_couverture↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
+\begin{titlepage}
+\begin{center}
+\includegraphics[width=5cm]{images/logo-ensao.png}\\ %logo_ensa_oujda
+\vspace{1cm}
+{\Large \textbf{ÉCOLE NATIONALE DES SCIENCES}}\\
+\vspace{0.2cm}
+{\Large \textbf{APPLIQUÉES D'OUJDA}}\\
+\vspace{2cm}
+{\Large \textbf{RAPPORT DE PROJET :}}\\
+\vspace{0.5cm}
+{\Huge \textbf{Implémentation de la méthode hongroise en Python.}}\\
+\vspace{0.5cm}
+{\large Conception et implémentation de l'algorithme de König pour la résolution optimale des problèmes d'affectation.}\\
+\vspace{2cm}
+\begin{minipage}{0.45\textwidth}
+\begin{flushleft}
+{\Large\textbf{Réalisé par :}}\\
+\vspace{0.1cm}
+SALMI Alae.\\
+KASMI Ilyass.\\
+MORO Ahmed.\\
+OMARI Firdaous.\\
+CHEKRANI Wissal.\\
+MELHAOUI Ibtihal.\\
+AZOUAOU Mustapha.\\
+BERRAGHDECH Mohamed.\\
+BERRANEB Mohamed Essadik.\\
+\end{flushleft}
+\end{minipage}
+\hfill
+\begin{minipage}{0.45\textwidth}
+\begin{flushright}
+{\Large\textbf{Encadré par :}}\\
+\vspace{0.1cm}
+M. Dr. MBARKI Abderrahim.\\
+\end{flushright}
+\end{minipage}
+\vfill
+{\Large \textbf{Filière :} IDSCC.}\\
+{\Large \textbf{Année :} 3/5.}\\
+{\Large \textbf{Année universitaire :} 2026--2027.}
+\end{center}
+\end{titlepage}
+%↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Première_couverture↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
+
+\pagenumbering{arabic}
+
+%↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Table_de_matière↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
+\tableofcontents
+%↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Table_de_matière↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
+
+\newpage
+
+%↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Abstrait↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
+\chapter*{Abstrait}
+\addcontentsline{toc}{chapter}{Abstrait}
+Ce projet porte sur l'implémentation de l'algorithme hongrois, une méthode mathématique permettant de résoudre de manière optimale les problèmes d'affectation.\\
+\vspace{0.1cm}
+\textbf{Classification AMS du sujet : }90B80 ; 90C27 ; 90-04 ; 90C05\\
+\vspace{0.1cm}
+\textbf{Mots clés : }Algorithme hongrois, Problème d'affectation, Optimisation combinatoire, Programmation linéaire, Recherche opérationnelle, Matrice des coûts, Affectation optimale.
+%↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Abstrait↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
+
+%↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Introduction↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
+\chapter*{Introduction générale}
+\addcontentsline{toc}{chapter}{Introduction générale}
+\section*{Contexte et motivation}
+\addcontentsline{toc}{section}{Contexte et motivation}
+\section*{Problématique}
+\addcontentsline{toc}{section}{Objectifs du projet}
+\section*{Objectifs du projet}
+\begin{lstlisting}[caption={Réduction des lignes}, label={lst:rows}]
+def reduce_rows(matrix):
+    for row in matrix:
+        m = min(row)
+        row[:] = [x - m for x in row]
+    return matrix
+\end{lstlisting}
+
+Voir le code source~\ref{lst:rows}.
+
+\lstinputlisting[caption={Module hungarian.py}]{hungarian.py}
+\addcontentsline{toc}{section}{Objectifs du projet}
+\section*{Organisation du rapport}
+\addcontentsline{toc}{section}{Organisation du rapport}
+%↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Introduction↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
+
+%↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓CHAPITRE_1↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
+\chapter{Contexte général et présentation du projet}
+
+\section{Contexte du projet}
+\subsection{La recherche opérationnelle et l'optimisation combinatoire}
+\subsection{Les problèmes d'affectation dans la vie réelle}
+\subsubsection{Affectation d'employés à des tâches}
+\subsubsection{Affectation de machines à des travaux}
+\subsubsection{Affectation de véhicules à des clients ou à des tournées}
+\subsubsection{Affectation d'enseignants à des cours et à des salles}
+
+\section{Problématique}
+\subsection{Intérêt d'un outil logiciel dédié}
+\subsection{Limites de la résolution manuelle}
+
+\section{Objectifs}
+\subsection{Objectif général}
+\subsection{Objectifs spécifiques}
+
+\section{Périmètre et contraintes}
+\subsection{Ce qui est inclus et exclu}
+\subsection{Contraintes techniques et de délais}
+
+\section{Gestion du projet}
+\subsection{Méthodologie de développement (itérative ou agile)}
+\subsection{Découpage du travail (WBS)}
+\subsection{Planning et diagramme de Gantt}
+\subsection{Rôles, outils et ressources}
+\subsection{Analyse des risques et mesures de prévention}
+
+\section{Conclusion}
+
+% =====================================================================
+% CHAPITRE 2
+% =====================================================================
+\chapter{Étude théorique du problème d'affectation et de la méthode hongroise}
+
+\section{Le problème d'affectation}
+\subsection{Définition et vocabulaire}
+\subsection{Formulation mathématique}
+\subsubsection{Variables de décision}
+\subsubsection{Fonction objectif}
+\subsubsection{Contraintes}
+\subsection{La matrice des coûts}
+\subsubsection{Matrices carrées et matrices rectangulaires}
+\subsubsection{Minimisation et maximisation}
+\subsection{Variantes du problème}
+\subsubsection{Problèmes non équilibrés (lignes ou colonnes fictives)}
+\subsubsection{Affectations interdites}
+\subsubsection{Problèmes de maximisation (transformation en minimisation)}
+\subsection{Liens avec d'autres problèmes}
+\subsubsection{Programmation linéaire}
+\subsubsection{Problème de transport}
+\subsubsection{Couplage dans un graphe biparti}
+
+\newpage
+
+\section{La méthode hongroise}
+\subsection{Historique (König, Egerváry, Kuhn, Munkres)}
+\subsection{Fondements théoriques}
+\subsubsection{Invariance de la solution optimale par réduction des lignes et des colonnes}
+\subsubsection{Zéros, zéros indépendants et lignes de couverture}
+\subsubsection{Le théorème de König}
+\subsection{Étapes de l'algorithme}
+\subsubsection{Réduction des lignes}
+\subsubsection{Réduction des colonnes}
+\subsubsection{Couverture de tous les zéros par un nombre minimal de lignes}
+\subsubsection{Ajustement de la matrice (création de nouveaux zéros)}
+\subsubsection{Extraction de l'affectation optimale}
+\subsection{Exemple détaillé pas à pas}
+\subsection{Analyse de la complexité}
+\subsubsection{Version de base}
+\subsubsection{Version optimisée}
+\subsection{Cas particuliers (égalités, solutions optimales multiples, dégénérescence)}
+
+\section{Comparaison avec d'autres méthodes de résolution}
+\subsection{Énumération exhaustive}
+\subsection{Méthode du simplexe}
+\subsection{Flot de coût minimal}
+\subsection{Algorithme de Jonker-Volgenant}
+\subsection{Synthèse et justification du choix de la méthode}
+
+\section{Conclusion}
+
+% =====================================================================
+% CHAPITRE 3
+% =====================================================================
+\chapter{Analyse des besoins et spécification}
+
+\section{Étude de l'existant}
+\subsection{Outils et bibliothèques existants}
+\subsection{Analyse critique et valeur ajoutée du projet}
+
+\section{Acteurs et parties prenantes}
+\subsection{Identification des acteurs}
+\subsection{Rôle et besoins de chaque acteur}
+
+\section{Besoins fonctionnels}
+\subsection{Saisie des données}
+\subsubsection{Saisie manuelle de la matrice des coûts}
+\subsubsection{Import depuis un fichier (CSV, Excel)}
+\subsubsection{Génération aléatoire d'instances}
+\subsection{Paramétrage du problème (minimisation ou maximisation, étiquettes des lignes et des colonnes)}
+\subsection{Résolution}
+\subsubsection{Résolution automatique}
+\subsubsection{Résolution pas à pas}
+\subsection{Affichage des résultats (affectation, coût total)}
+\subsection{Export et historique des résultats}
+
+\section{Besoins non fonctionnels}
+\subsection{Performance}
+\subsection{Fiabilité et exactitude}
+\subsection{Convivialité et ergonomie}
+\subsection{Portabilité et maintenabilité}
+
+\section{Modélisation des cas d'utilisation}
+\subsection{Diagramme de cas d'utilisation}
+\subsection{Description textuelle des principaux cas d'utilisation}
+
+\section{Conclusion}
+
+% =====================================================================
+% CHAPITRE 4
+% =====================================================================
+\chapter{Conception du logiciel}
+
+\section{Architecture globale}
+\subsection{Architecture en couches (interface, logique métier, données)}
+\subsection{Décomposition en modules}
+
+\section{Choix technologiques}
+\subsection{Langage de programmation et justification}
+\subsection{Bibliothèques et frameworks}
+\subsection{Outils de développement}
+
+\section{Conception algorithmique}
+\subsection{Structures de données (matrice, zéros marqués, lignes et colonnes couvertes)}
+\subsection{Pseudo-code de l'algorithme hongrois}
+\subsection{Traitement des cas particuliers (rectangulaire, interdit, maximisation)}
+\subsection{Validation des données saisies}
+
+\section{Modélisation UML}
+\subsection{Diagramme de classes}
+\subsection{Diagrammes de séquence}
+\subsection{Diagramme d'activités du processus de résolution}
+
+\section{Conception de l'interface utilisateur}
+\subsection{Maquettes}
+\subsection{Navigation et enchaînement des écrans}
+\subsection{Affichage des étapes intermédiaires}
+
+\section{Conclusion}
+
+% =====================================================================
+% CHAPITRE 5
+% =====================================================================
+\chapter{Réalisation}
+
+\section{Environnement de développement}
+\subsection{Environnement matériel et logiciel}
+\subsection{Structure du projet et gestion de versions}
+
+\section{Implémentation du cœur de l'algorithme}
+\subsection{Fonctions de réduction de la matrice}
+\subsection{Fonctions de couverture et de marquage des zéros}
+\subsection{Ajustement et boucle d'itération}
+\subsection{Extraction de l'affectation finale}
+
+\section{Implémentation de l'application}
+\subsection{Module de saisie et d'import}
+\subsection{Module de résolution}
+\subsection{Module de visualisation et d'export}
+\subsection{Gestion des erreurs}
+
+\section{Présentation du logiciel}
+\subsection{Écran principal}
+\subsection{Écran de saisie des données}
+\subsection{Écran des résultats}
+\subsection{Mode pas à pas}
+
+\section{Difficultés rencontrées et solutions apportées}
+
+\section{Conclusion}
+
+% =====================================================================
+% CHAPITRE 6
+% =====================================================================
+\chapter{Tests, validation et résultats}
+
+\section{Stratégie de test}
+\subsection{Tests unitaires}
+\subsection{Tests d'intégration}
+\subsection{Tests d'acceptation}
+
+\section{Validation de l'exactitude}
+\subsection{Comparaison avec des exemples classiques de manuels}
+\subsection{Comparaison avec un solveur de référence}
+\subsection{Cas limites (taille 1, coûts identiques, grandes valeurs)}
+
+\section{Évaluation des performances}
+\subsection{Protocole expérimental}
+\subsection{Temps d'exécution en fonction de la taille de la matrice}
+\subsection{Comparaison avec la complexité théorique}
+
+\section{Études de cas}
+\subsection{Cas 1 : affectation d'employés à des tâches}
+\subsection{Cas 2 : affectation de machines à des travaux}
+\subsection{Cas 3 : un problème de maximisation}
+
+\section{Discussion des résultats}
+\subsection{Points forts du logiciel}
+\subsection{Limites}
+
+\section{Conclusion}
+
+% =====================================================================
+% CONCLUSION GÉNÉRALE
+% =====================================================================
+\chapter*{Conclusion générale et perspectives}
+\addcontentsline{toc}{chapter}{Conclusion générale et perspectives}
+
+\section*{Bilan du travail réalisé}
+\section*{Objectifs atteints}
+\section*{Améliorations possibles (version web ou mobile, instances de grande taille, autres algorithmes, contraintes supplémentaires)}
+
+%↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Bibliographie↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
+\chapter*{Bibliographie et webographie}
+\addcontentsline{toc}{chapter}{Bibliographie et webographie}
+%↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Bibliographie↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
+
+% =====================================================================
+% ANNEXES
+% =====================================================================
+
+\chapter*{Code source complet des principaux modules}
+\chapter*{Exemples supplémentaires détaillés}
+\chapter*{Manuel d'utilisation}
+\chapter*{Jeux de données de test}
+
+\end{document}
