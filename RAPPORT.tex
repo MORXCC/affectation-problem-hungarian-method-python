@@ -25,9 +25,9 @@
 \usepackage{enumitem}
 \usepackage{setspace}
 \usepackage{csquotes}
-%↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Packages↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
 \usepackage{listings}
 \usepackage{xcolor}
+%↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Packages↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
 
 \lstdefinestyle{clean}{
   language=Python,
@@ -85,7 +85,7 @@
 
 \begin{document}
 
-%↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Première_couverture↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
+%↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Page 1↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
 \begin{titlepage}
 \begin{center}
 \includegraphics[width=5cm]{images/logo-ensao.png}\\ %logo_ensa_oujda
@@ -107,7 +107,7 @@
 SALMI Alae.\\
 KASMI Ilyass.\\
 MORO Ahmed.\\
-OMARI Firdaous.\\
+OMARI Firdaw.\\
 CHEKRANI Wissal.\\
 MELHAOUI Ibtihal.\\
 AZOUAOU Mustapha.\\
@@ -129,7 +129,7 @@ M. Dr. MBARKI Abderrahim.\\
 {\Large \textbf{Année universitaire :} 2026--2027.}
 \end{center}
 \end{titlepage}
-%↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Première_couverture↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
+%↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Page 1↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
 
 \pagenumbering{arabic}
 
@@ -148,30 +148,6 @@ Ce projet porte sur l'implémentation de l'algorithme hongrois, une méthode mat
 \vspace{0.1cm}
 \textbf{Mots clés : }Algorithme hongrois, Problème d'affectation, Optimisation combinatoire, Programmation linéaire, Recherche opérationnelle, Matrice des coûts, Affectation optimale.
 %↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Abstrait↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
-
-%↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Introduction↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
-\chapter*{Introduction générale}
-\addcontentsline{toc}{chapter}{Introduction générale}
-\section*{Contexte et motivation}
-\addcontentsline{toc}{section}{Contexte et motivation}
-\section*{Problématique}
-\addcontentsline{toc}{section}{Objectifs du projet}
-\section*{Objectifs du projet}
-\begin{lstlisting}[caption={Réduction des lignes}, label={lst:rows}]
-def reduce_rows(matrix):
-    for row in matrix:
-        m = min(row)
-        row[:] = [x - m for x in row]
-    return matrix
-\end{lstlisting}
-
-Voir le code source~\ref{lst:rows}.
-
-\lstinputlisting[caption={Module code-source/hungarian.py}]{code-source/hungarian.py}
-\addcontentsline{toc}{section}{Objectifs du projet}
-\section*{Organisation du rapport}
-\addcontentsline{toc}{section}{Organisation du rapport}
-%↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Introduction↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
 
 %↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓CHAPITRE_1↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
 \chapter{Contexte général et présentation du projet}
@@ -403,13 +379,5 @@ Voir le code source~\ref{lst:rows}.
 \addcontentsline{toc}{chapter}{Bibliographie et webographie}
 %↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Bibliographie↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
 
-% =====================================================================
-% ANNEXES
-% =====================================================================
-
-\chapter*{Code source complet des principaux modules}
-\chapter*{Exemples supplémentaires détaillés}
-\chapter*{Manuel d'utilisation}
-\chapter*{Jeux de données de test}
 
 \end{document}
