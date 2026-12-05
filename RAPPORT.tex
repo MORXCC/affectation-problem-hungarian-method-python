@@ -27,6 +27,17 @@
 \usepackage{csquotes}
 \usepackage{listings}
 \usepackage{xcolor}
+\usepackage[none]{hyphenat}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{
+    shapes.geometric,
+    arrows.meta,
+    positioning,
+    calc
+}
 %↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Packages↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
 
 \lstdefinestyle{clean}{
@@ -107,7 +118,7 @@
 SALMI Alae.\\
 KASMI Ilyass.\\
 MORO Ahmed.\\
-OMARI Firdaw.\\
+OMARI Firdawss.\\
 CHEKRANI Wissal.\\
 MELHAOUI Ibtihal.\\
 AZOUAOU Mustapha.\\
@@ -138,246 +149,764 @@ M. Dr. MBARKI Abderrahim.\\
 %↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Table_de_matière↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
 
 \newpage
+\chapter{Introduction générale}
+    %↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Abstract↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
+    \section{Abstrait}
+        Ce projet porte sur l'implémentation de l'algorithme hongrois, une méthode mathématique permettant de résoudre de manière optimale les problèmes d'affectation.\\
 
-%↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Abstrait↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
-\chapter*{Abstrait}
-\addcontentsline{toc}{chapter}{Abstrait}
-Ce projet porte sur l'implémentation de l'algorithme hongrois, une méthode mathématique permettant de résoudre de manière optimale les problèmes d'affectation.\\
-\vspace{0.1cm}
-\textbf{Classification AMS du sujet : }90B80 ; 90C27 ; 90-04 ; 90C05\\
-\vspace{0.1cm}
-\textbf{Mots clés : }Algorithme hongrois, Problème d'affectation, Optimisation combinatoire, Programmation linéaire, Recherche opérationnelle, Matrice des coûts, Affectation optimale.
-%↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Abstrait↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
+        \textbf{Classification AMS du sujet : }90B80 ; 90C27 ; 90-04 ; 90C05\\
 
-%↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓CHAPITRE_1↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
-\chapter{Contexte général et présentation du projet}
+        \textbf{Mots clés : }Algorithme hongrois, Problème d'affectation, Optimisation combinatoire, Programmation linéaire, Recherche opérationnelle, Matrice des coûts, Affectation optimale.
+    %↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Abstract↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
 
-\section{Contexte du projet}
-\subsection{La recherche opérationnelle et l'optimisation combinatoire}
-\subsection{Les problèmes d'affectation dans la vie réelle}
-\subsubsection{Affectation d'employés à des tâches}
-\subsubsection{Affectation de machines à des travaux}
-\subsubsection{Affectation de véhicules à des clients ou à des tournées}
-\subsubsection{Affectation d'enseignants à des cours et à des salles}
+    %↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Contexte du projet↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
+    \section{Contexte du projet}
+        Dans de nombreux domaines, tels que la logistique, la gestion des ressources humaines, la production industrielle et la planification, il est nécessaire d'attribuer un ensemble de tâches à un ensemble d'agents tout en respectant certaines contraintes et en optimisant un critère donné. Ces situations constituent des problèmes d'affectation, dont l'objectif est généralement de minimiser le coût total ou, dans certains cas, de maximiser un bénéfice.\\
 
-\section{Problématique}
-\subsection{Intérêt d'un outil logiciel dédié}
-\subsection{Limites de la résolution manuelle}
+        Le problème d'affectation représente ainsi une application fondamentale de la recherche opérationnelle et de l'optimisation combinatoire. Parmi les méthodes permettant de le résoudre, l'algorithme hongrois occupe une place importante en raison de sa capacité à déterminer une solution optimale de manière systématique.\\
 
-\section{Objectifs}
-\subsection{Objectif général}
-\subsection{Objectifs spécifiques}
+        C'est dans ce cadre que s'inscrit le présent projet, proposé par notre professeur dans le cadre d'un travail de groupe. Il consiste à étudier, comprendre et implémenter l'algorithme hongrois, en mettant en évidence ses fondements mathématiques, son déroulement algorithmique ainsi que son intérêt dans la résolution des problèmes d'affectation.
+    %↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Contexte du projet↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
+    \newpage
+    %↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Problématique↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
+    \section{Problématique}
+        Comment déterminer une affectation optimale entre un ensemble d'agents et un ensemble de tâches, de manière à minimiser le coût total tout en garantissant que chaque agent soit affecté à une seule tâche et que chaque tâche soit attribuée à un seul agent ?\\
 
-\section{Périmètre et contraintes}
-\subsection{Ce qui est inclus et exclu}
-\subsection{Contraintes techniques et de délais}
+        Plus précisément, comment traduire ce problème sous forme mathématique, puis concevoir et implémenter un algorithme capable de trouver systématiquement une solution optimale ?\\
 
-\section{Gestion du projet}
-\subsection{Méthodologie de développement (itérative ou agile)}
-\subsection{Découpage du travail (WBS)}
-\subsection{Planning et diagramme de Gantt}
-\subsection{Rôles, outils et ressources}
-\subsection{Analyse des risques et mesures de prévention}
+        Cette problématique conduit à s'intéresser aux principes mathématiques de l'algorithme hongrois, à ses différentes étapes de fonctionnement et aux conditions garantissant l'optimalité de la solution obtenue.
+    %↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Problématique↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
 
-\section{Conclusion}
+    %↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Objectifs du projet↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
+    \section{Objectifs du projet}
+        Ce projet a pour objectif principal d'étudier et de mettre en œuvre l'algorithme hongrois afin de résoudre des problèmes d'affectation de manière optimale.\\
 
-% =====================================================================
-% CHAPITRE 2
-% =====================================================================
-\chapter{Étude théorique du problème d'affectation et de la méthode hongroise}
+        Pour atteindre cet objectif, plusieurs axes de travail sont envisagés :
+        \begin{itemize}
+            \item \textbf{Étude théorique : }présenter le problème d'affectation, sa formulation mathématique et ses liens avec la programmation linéaire et l'optimisation combinatoire.
+            \item \textbf{Compréhension de l'algorithme : }expliquer les fondements mathématiques de l'algorithme hongrois ainsi que ses différentes étapes de fonctionnement.
+            \item \textbf{Implémentation informatique : }traduire les différentes étapes de l'algorithme en un programme fonctionnel permettant de résoudre des problèmes d'affectation.
+            \item \textbf{Validation et expérimentation : }tester l'implémentation sur différents exemples afin de vérifier la validité des résultats obtenus et de mettre en évidence le fonctionnement de l'algorithme.
+            \item \textbf{Analyse des performances : }étudier la complexité algorithmique de la méthode et discuter de son efficacité pour différentes tailles de problèmes.
+        \end{itemize}
+        À travers ce travail, nous cherchons non seulement à maîtriser le fonctionnement de l'algorithme hongrois, mais également à établir un lien entre les notions théoriques étudiées en optimisation et leur mise en pratique informatique.
+    %↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Objectifs du projet↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
 
-\section{Le problème d'affectation}
-\subsection{Définition et vocabulaire}
-\subsection{Formulation mathématique}
-\subsubsection{Variables de décision}
-\subsubsection{Fonction objectif}
-\subsubsection{Contraintes}
-\subsection{La matrice des coûts}
-\subsubsection{Matrices carrées et matrices rectangulaires}
-\subsubsection{Minimisation et maximisation}
-\subsection{Variantes du problème}
-\subsubsection{Problèmes non équilibrés (lignes ou colonnes fictives)}
-\subsubsection{Affectations interdites}
-\subsubsection{Problèmes de maximisation (transformation en minimisation)}
-\subsection{Liens avec d'autres problèmes}
-\subsubsection{Programmation linéaire}
-\subsubsection{Problème de transport}
-\subsubsection{Couplage dans un graphe biparti}
 
-\newpage
+\chapter{La méthode hongroise : principe et fondements}
+    %↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓ Historique↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
+    \section{Historique}
+        La méthode hongroise est une méthode fondamentale de la recherche opérationnelle, destinée à résoudre efficacement le problème d'affectation. Son développement repose sur plusieurs contributions mathématiques successives, notamment celles de Dénes Kőnig, Jenő Egerváry, Harold W. Kuhn et James Munkres.
+        \subsection{Travaux de König et Egerváry}
+            Les fondements mathématiques de la méthode hongroise trouvent leur origine dans les travaux de deux mathématiciens hongrois : Dénes Kőnig et Jenő Egerváry.\\
 
-\section{La méthode hongroise}
-\subsection{Historique (König, Egerváry, Kuhn, Munkres)}
-\subsection{Fondements théoriques}
-\subsubsection{Invariance de la solution optimale par réduction des lignes et des colonnes}
-\subsubsection{Zéros, zéros indépendants et lignes de couverture}
-\subsubsection{Le théorème de König}
-\subsection{Étapes de l'algorithme}
-\subsubsection{Réduction des lignes}
-\subsubsection{Réduction des colonnes}
-\subsubsection{Couverture de tous les zéros par un nombre minimal de lignes}
-\subsubsection{Ajustement de la matrice (création de nouveaux zéros)}
-\subsubsection{Extraction de l'affectation optimale}
-\subsection{Exemple détaillé pas à pas}
-\subsection{Analyse de la complexité}
-\subsubsection{Version de base}
-\subsubsection{Version optimisée}
-\subsection{Cas particuliers (égalités, solutions optimales multiples, dégénérescence)}
+            En 1916, Dénes Kőnig établit un résultat fondamental de la théorie des graphes, connu sous le nom de théorème de Kőnig. Celui-ci affirme que, dans un graphe biparti, la taille maximale d'un couplage est égale à la taille minimale d'une couverture par sommets.\\
 
-\section{Comparaison avec d'autres méthodes de résolution}
-\subsection{Énumération exhaustive}
-\subsection{Méthode du simplexe}
-\subsection{Flot de coût minimal}
-\subsection{Algorithme de Jonker-Volgenant}
-\subsection{Synthèse et justification du choix de la méthode}
+            Un couplage est un ensemble d'arêtes ne partageant aucun sommet, tandis qu'une couverture par sommets est un ensemble de sommets contenant au moins une extrémité de chaque arête.\\
 
-\section{Conclusion}
+            En 1931, Jenő Egerváry généralise cette idée en établissant un résultat relatif aux problèmes d'affectation pondérés. Ce résultat permet de relier la recherche d'une affectation optimale à celle de certaines structures associées aux coûts.\\
 
-% =====================================================================
-% CHAPITRE 3
-% =====================================================================
-\chapter{Analyse des besoins et spécification}
+            Ces contributions constituent les bases théoriques sur lesquelles sera construite la méthode hongroise.
+        \newpage
+        \subsection{Contribution de Kuhn (1955)}
+            En 1955, le mathématicien américain Harold W. Kuhn publie un article intitulé \textit{The Hungarian Method for the Assignment Problem}, dans lequel il présente une méthode algorithmique permettant de résoudre le problème d'affectation.\\
 
-\section{Étude de l'existant}
-\subsection{Outils et bibliothèques existants}
-\subsection{Analyse critique et valeur ajoutée du projet}
+            Il donne à cette méthode le nom de « méthode hongroise » en hommage aux travaux de Kőnig et Egerváry, dont les résultats mathématiques constituent ses fondements.\\
 
-\section{Acteurs et parties prenantes}
-\subsection{Identification des acteurs}
-\subsection{Rôle et besoins de chaque acteur}
+            L'idée principale consiste à transformer progressivement la matrice des coûts en une matrice contenant suffisamment de zéros pour permettre la construction d'une affectation optimale.\\
 
-\section{Besoins fonctionnels}
-\subsection{Saisie des données}
-\subsubsection{Saisie manuelle de la matrice des coûts}
-\subsubsection{Import depuis un fichier (CSV, Excel)}
-\subsubsection{Génération aléatoire d'instances}
-\subsection{Paramétrage du problème (minimisation ou maximisation, étiquettes des lignes et des colonnes)}
-\subsection{Résolution}
-\subsubsection{Résolution automatique}
-\subsubsection{Résolution pas à pas}
-\subsection{Affichage des résultats (affectation, coût total)}
-\subsection{Export et historique des résultats}
+            Cette transformation repose notamment sur deux opérations :
+                \begin{itemize}
+                    \item Soustraire le minimum de chaque ligne à tous les éléments de cette ligne.
+                    \item Soustraire ensuite le minimum de chaque colonne à tous les éléments de cette colonne.
+                \end{itemize}
 
-\section{Besoins non fonctionnels}
-\subsection{Performance}
-\subsection{Fiabilité et exactitude}
-\subsection{Convivialité et ergonomie}
-\subsection{Portabilité et maintenabilité}
+            Ces opérations permettent de créer des zéros sans modifier la structure des solutions optimales du problème.\\
+            
+            Kuhn propose ainsi une procédure systématique permettant de déterminer une affectation optimale à partir d'une matrice de coûts.
+        \subsection{Apports de Munkres (1957) et variantes ultérieures}
+                En 1957, James Munkres publie un article intitulé \textit{Algorithms for the Assignment and Transportation Problems}. Il étudie les algorithmes de résolution des problèmes d'affectation et de transport, notamment la méthode proposée par Kuhn.\\
 
-\section{Modélisation des cas d'utilisation}
-\subsection{Diagramme de cas d'utilisation}
-\subsection{Description textuelle des principaux cas d'utilisation}
+                Son travail contribue à formaliser davantage la méthode et à établir sa complexité algorithmique polynomiale.\\
 
-\section{Conclusion}
+                La méthode hongroise est alors reconnue comme un algorithme efficace pour résoudre les problèmes d'affectation, avec une complexité de l'ordre de \(O(n^3)\) dans ses versions classiques optimisées.\\
 
-% =====================================================================
-% CHAPITRE 4
-% =====================================================================
+                Par la suite, plusieurs variantes et améliorations ont été proposées afin de faciliter son implémentation informatique et d'étendre son utilisation à différentes configurations : matrices rectangulaires, problèmes de maximisation et contraintes d'affectation.
+    %↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑ Historique↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
+    \newpage
+    %↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Contexte du projet↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
+    \section{Fondements théoriques}
+        Pour comprendre le fonctionnement de la méthode hongroise, il est nécessaire d'étudier les propriétés mathématiques qui garantissent qu'une transformation de la matrice des coûts ne modifie pas la valeur de la solution optimale.
+        \subsection{Propriété d'invariance de la solution optimale}
+            Considérons un problème d'affectation représenté par une matrice carrée \(C=(c_{ij})\), de dimension \(n \times n\).
+            L'objectif est de trouver une permutation \(\pi\) des indices \(1,\ldots,n\) qui minimise le coût total :
+            \[
+            Z=\min_{\pi\in S_n}\sum_{i=1}^{n}c_{i,\pi(i)}
+            \]
+
+            où \(S_n\) désigne l'ensemble des permutations possibles.
+
+            La méthode hongroise repose sur une propriété essentielle : l'ajout ou la soustraction d'une constante à tous les éléments d'une même ligne ou d'une même colonne ne modifie pas l'affectation optimale.
+
+            En effet, considérons une ligne \(i\) et une constante \(a_i\). Si l'on soustrait \(a_i\) à tous les éléments de cette ligne, le nouveau coût devient :
+            \[
+            c'_{ij}=c_{ij}-a_i
+            \]
+
+            Comme chaque solution réalisable utilise exactement une fois chaque ligne, son coût total devient :
+            \[
+            Z'=Z-\sum_{i=1}^{n}a_i
+            \]
+
+            La quantité soustraite étant identique pour toutes les solutions réalisables, leur ordre de comparaison reste inchangé.
+
+            De manière analogue, si l'on soustrait une constante \(b_j\) à chaque élément de la colonne \(j\), chaque solution réalisable utilise exactement une fois chaque colonne. Ainsi :
+            \[
+            Z'=Z-\sum_{j=1}^{n}b_j
+            \]
+
+            Par conséquent, les opérations de réduction des lignes et des colonnes conservent les solutions optimales du problème initial.
+
+            Cette propriété constitue le principe mathématique fondamental des transformations effectuées par l'algorithme hongrois.
+            \newpage
+            \subsection{Matrice réduite et zéros indépendants}
+                Une matrice réduite est une matrice obtenue après avoir soustrait le minimum de chaque ligne, puis le minimum de chaque colonne.
+
+            Considérons la matrice suivante :
+            \[
+            C=
+            \begin{pmatrix}
+            4&2&8\\
+            6&5&3\\
+            7&4&9
+            \end{pmatrix}
+            \]
+
+            Première opération : réduction des lignes.
+
+            Les minimums des trois lignes sont respectivement \(2\), \(3\) et \(4\).
+
+            Après soustraction, on obtient :
+            \[
+            C_1=
+            \begin{pmatrix}
+            2&0&6\\
+            3&2&0\\
+            3&0&5
+            \end{pmatrix}
+            \]
+
+            Deuxième opération : réduction des colonnes.
+
+            Les minimums des colonnes sont respectivement \(2\), \(0\) et \(0\).
+
+            La matrice devient :
+            \[
+            C_2=
+            \begin{pmatrix}
+            0&0&6\\
+            1&2&0\\
+            1&0&5
+            \end{pmatrix}
+            \]
+
+            La matrice obtenue est une matrice réduite.
+
+            Les zéros présents dans cette matrice représentent des affectations dont le coût réduit est nul.
+
+            On appelle zéros indépendants un ensemble de zéros ne partageant aucune ligne ni aucune colonne.
+
+            Dans notre exemple, on peut sélectionner les zéros suivants :
+            \[
+            (1,1),\quad (2,3),\quad (3,2)
+            \]
+
+            Ces trois zéros sont indépendants, puisqu'ils appartiennent à des lignes et des colonnes distinctes.
+
+            Ils permettent de construire une affectation complète :
+            - Agent 1 : tâche 1.
+            - Agent 2 : tâche 3.
+            - Agent 3 : tâche 2.
+            L'existence de \(n\) zéros indépendants dans une matrice réduite permet d'obtenir une affectation optimale du problème initial.
+
+            Toutefois, si le nombre de zéros indépendants est inférieur à \(n\), la matrice doit être modifiée afin de faire apparaître de nouvelles possibilités d'affectation.
+        \subsection{Interprétation par la dualité}
+            La méthode hongroise peut également être comprise à travers la théorie de la dualité en programmation linéaire.
+
+            Cette interprétation permet de justifier mathématiquement pourquoi les opérations réalisées sur la matrice conduisent à une solution optimale.
+            A. Problème dual
+            Le problème d'affectation peut être formulé comme un programme linéaire :
+            \[
+            \min \sum_{i=1}^{n}\sum_{j=1}^{n}c_{ij}x_{ij}
+            \]
+
+            Sous les contraintes :
+            \[
+            \sum_{j=1}^{n}x_{ij}=1
+            \quad \forall i
+            \]
+
+            \[
+            \sum_{i=1}^{n}x_{ij}=1
+            \quad \forall j
+            \]
+
+            \[
+            x_{ij}\geq 0
+            \]
+
+            Dans ce modèle, les variables \(x_{ij}\) représentent les décisions d'affectation.
+
+            La formulation duale associée est :
+            \[
+            \max \left(
+            \sum_{i=1}^{n}u_i+
+            \sum_{j=1}^{n}v_j
+            \right)
+            \]
+
+            Sous les contraintes :
+            \[
+            u_i+v_j\leq c_{ij}
+            \quad \forall i,j
+            \]
+
+            où \(u_i\) et \(v_j\) sont des variables duales associées respectivement aux contraintes des lignes et des colonnes.
+
+            Il est important de noter que ces variables duales sont libres en signe, puisqu'elles proviennent de contraintes d'égalité dans le problème primal.
+            B. Potentiels et coûts réduits
+            Les variables \(u_i\) et \(v_j\) sont appelées potentiels.
+
+            À partir de ces potentiels, on définit le coût réduit d'une affectation par :
+            \[
+            \boxed{r_{ij}=c_{ij}-u_i-v_j}
+            \]
+
+            Les contraintes du problème dual garantissent que :
+            \[
+            r_{ij}\geq 0
+            \]
+
+            Un coût réduit nul signifie que :
+            \[
+            c_{ij}=u_i+v_j
+            \]
+
+            Dans ce cas, l'affectation correspondante est dite tendue ou saturée.
+
+            Les zéros de la matrice réduite correspondent précisément aux affectations dont les coûts réduits sont nuls.
+
+            Ainsi, les opérations de réduction des lignes et des colonnes peuvent être interprétées comme une mise à jour des potentiels du problème dual.
+            C. Conditions des écarts complémentaires
+            Le théorème des écarts complémentaires permet de caractériser les conditions d'optimalité à partir des solutions primale et duale.
+
+            Pour chaque couple \((i,j)\), on a :
+            \[
+            x_{ij}(c_{ij}-u_i-v_j)=0
+            \]
+
+            Cette relation signifie que si une affectation est sélectionnée, c'est-à-dire si \(x_{ij}=1\), alors son coût réduit doit être nul :
+            \[
+            x_{ij}=1
+            \Rightarrow
+            r_{ij}=0
+            \]
+
+            Réciproquement, un coût réduit nul ne garantit pas nécessairement que l'affectation sera sélectionnée.
+
+            Ainsi, si l'on parvient à construire une affectation complète constituée uniquement de zéros indépendants, on dispose d'une solution réalisable dont le coût primal est égal à la valeur de la solution duale.
+
+            D'après le théorème de dualité forte, cette solution est optimale.
+
+            Cette interprétation constitue une justification théorique essentielle de la méthode hongroise.
+
+    %↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Contexte du projet↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
+
+    %↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Problématique↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
+    \section{Description de l'algorithme}
+        La méthode hongroise est un algorithme itératif qui permet de déterminer une affectation optimale à partir d'une matrice de coûts.
+
+        Son principe consiste à transformer progressivement cette matrice, tout en conservant l'optimalité du problème, jusqu'à obtenir suffisamment de zéros indépendants pour construire une affectation complète.
+        \subsection{Vue d'ensemble}
+            L'algorithme hongrois repose sur trois grandes idées :
+            1. Réduction de la matrice : transformer la matrice initiale en une matrice réduite en faisant apparaître des zéros.
+            2. Recherche d'une affectation : sélectionner un ensemble maximal de zéros indépendants, c'est-à-dire sans répétition de ligne ni de colonne.
+            3. Amélioration de la matrice : lorsque l'affectation complète n'est pas encore possible, modifier les éléments de la matrice afin de créer de nouveaux zéros et poursuivre la recherche.
+            Le processus se répète jusqu'à ce qu'une affectation complète soit obtenue.
+
+            La condition d'arrêt est atteinte lorsque l'on peut sélectionner \(n\) zéros indépendants dans une matrice de dimension \(n\times n\).
+        \subsection{Étapes détaillées}
+            A. Étape 0 : préparation (matrice carrée, minimisation)
+            On commence par représenter le problème sous la forme d'une matrice carrée \(C\), où chaque élément \(c_{ij}\) représente le coût d'affectation de l'agent \(i\) à la tâche \(j\).
+
+            La méthode classique considère un problème de minimisation.
+
+            Si la matrice n'est pas carrée, elle doit être équilibrée en ajoutant des lignes ou des colonnes fictives, selon le cas. Les coûts associés à ces éléments fictifs sont généralement fixés à zéro lorsque les affectations supplémentaires ne représentent aucune dépense.
+
+            À ce stade, la matrice est prête à être traitée par l'algorithme.
+            B. Étape 1 : réduction des lignes
+            Pour chaque ligne \(i\), on recherche son plus petit élément :
+            \[
+            m_i=\min_{1\leq j\leq n}c_{ij}
+            \]
+
+            On soustrait ensuite cette valeur à tous les éléments de la ligne concernée :
+            \[
+            \boxed{c_{ij}^{(1)}=c_{ij}-m_i}
+            \]
+
+            Cette opération garantit que chaque ligne contient au moins un zéro.
+
+            Elle ne modifie pas l'affectation optimale, car une même constante est soustraite à toutes les solutions réalisables utilisant cette ligne.
+            C. Étape 2 : réduction des colonnes
+            Après la réduction des lignes, on applique une opération similaire aux colonnes.
+
+            Pour chaque colonne \(j\), on détermine son minimum :
+            \[
+            m_j=\min_{1\leq i\leq n}c_{ij}^{(1)}
+            \]
+
+            Puis, on soustrait cette valeur à tous les éléments de la colonne :
+            \[
+            \boxed{c_{ij}^{(2)}=c_{ij}^{(1)}-m_j}
+            \]
+
+            À l'issue de cette opération, chaque ligne et chaque colonne contient au moins un zéro.
+
+            La matrice obtenue constitue la matrice réduite utilisée dans les étapes suivantes.
+            D. Étape 3 : couverture des zéros par un nombre minimal de lignes
+            Cette étape consiste à déterminer le nombre minimal de lignes horizontales et verticales nécessaires pour couvrir tous les zéros de la matrice.
+
+            Selon le théorème de Kőnig, dans un graphe biparti, le nombre maximal de sommets d'un couplage est égal au nombre minimal de sommets nécessaires pour couvrir toutes les arêtes.
+
+            Dans le contexte du problème d'affectation, cela signifie que :
+            \[
+            \boxed{
+            \text{Nombre maximal de zéros indépendants}
+            =
+            \text{Nombre minimal de lignes de couverture}
+            }
+            \]
+
+            Pour effectuer cette couverture, on utilise une procédure de marquage permettant de construire une couverture minimale.
+
+            a. Recherche d'une affectation initiale de zéros
+
+            On commence par rechercher un ensemble de zéros indépendants dans la matrice.
+
+            On sélectionne un zéro et on l'encadre, à condition qu'aucun autre zéro encadré ne se trouve sur la même ligne ou la même colonne.
+
+            On répète cette opération jusqu'à ce qu'il ne soit plus possible d'ajouter un zéro indépendant.
+
+            Les zéros encadrés représentent les affectations provisoires, tandis que les autres zéros restent disponibles pour les étapes suivantes.
+
+            b. Marquage des lignes sans zéro encadré
+
+            On marque toutes les lignes qui ne contiennent aucun zéro encadré.
+
+            Ces lignes constituent le point de départ de la procédure de marquage.
+
+            c. Marquage des colonnes et lignes liées
+
+            On applique ensuite les règles suivantes de manière répétée :
+            - Marquer toute colonne contenant un zéro non encadré situé sur une ligne déjà marquée.
+            - Marquer toute ligne contenant un zéro encadré situé dans une colonne déjà marquée.
+            On répète ces deux opérations jusqu'à ce qu'aucun nouveau marquage ne soit possible.
+
+            Cette procédure permet de mettre en évidence les relations entre les zéros encadrés et non encadrés.
+
+            d. Tracé des lignes de couverture
+
+            Une fois le marquage terminé, on trace :
+            - Une ligne horizontale sur chaque ligne qui n'a pas été marquée.
+            - Une ligne verticale sur chaque colonne qui a été marquée.
+            Les lignes obtenues couvrent tous les zéros de la matrice et leur nombre est minimal.
+
+            On peut alors déterminer si une affectation complète est possible.
+            E. Étape 4 : test d'optimalité
+            Après avoir effectué la couverture minimale, on compte le nombre de lignes tracées.
+
+            Deux situations peuvent se présenter :
+
+            Premier cas : le nombre de lignes est égal à \(n\).
+            \[
+            N_{\text{lignes}}=n
+            \]
+
+            D'après le théorème de Kőnig, la matrice contient alors \(n\) zéros indépendants.
+
+            Il est donc possible de construire une affectation complète à partir des zéros de la matrice.
+
+            L'algorithme passe à la construction de la solution finale.
+
+            Deuxième cas : le nombre de lignes est strictement inférieur à \(n\).
+            \[
+            N_{\text{lignes}}<n
+            \]
+
+            Le nombre de zéros indépendants est insuffisant pour obtenir une affectation complète.
+
+            Il faut alors modifier la matrice afin de créer de nouveaux zéros.
+
+            On passe donc à l'étape suivante.
+            F. Étape 5 : modification de la matrice
+            Lorsque le nombre de lignes de couverture est inférieur à \(n\), on procède à une transformation de la matrice afin d'augmenter le nombre de possibilités d'affectation.
+
+            a. Recherche du plus petit élément non couvert
+
+            On identifie tous les éléments qui ne sont traversés par aucune ligne de couverture.
+
+            Parmi ces éléments, on recherche le plus petit :
+            \[
+            \boxed{
+            k=\min\{c_{ij}\mid c_{ij}
+            \text{ est non couvert}\}
+            }
+            \]
+
+            La valeur \(k\) est nécessairement strictement positive, puisque tous les zéros sont couverts.
+
+            b. Mise à jour des éléments
+
+            On applique ensuite les opérations suivantes :
+            - Éléments non couverts : on soustrait \(k\) à chaque élément non couvert.
+            - Éléments couverts une seule fois : on ne les modifie pas.
+            - Éléments couverts deux fois : on ajoute \(k\) aux éléments situés aux intersections de deux lignes de couverture.
+            La nouvelle matrice est ainsi obtenue :
+            \[
+            c'_{ij}=
+            \begin{cases}
+            c_{ij}-k & \text{si l'élément est non couvert}\\
+            c_{ij}+k & \text{si l'élément est doublement couvert}\\
+            c_{ij} & \text{si l'élément est couvert une seule fois}
+            \end{cases}
+            \]
+
+            Cette transformation conserve l'équivalence du problème d'affectation et permet de faire apparaître au moins un nouveau zéro parmi les éléments précédemment non couverts.
+
+            Après cette modification, on reprend la procédure de recherche et de couverture des zéros à l'étape 3.
+            G. Étape 6 : construction de l'affectation finale
+            Lorsque le nombre minimal de lignes de couverture atteint \(n\), on peut construire une affectation complète en sélectionnant \(n\) zéros indépendants.
+
+            Chaque ligne doit contenir exactement un zéro sélectionné et chaque colonne doit également contenir exactement un zéro sélectionné.
+
+            On obtient ainsi une correspondance entre les agents et les tâches.
+
+            Il reste ensuite à revenir à la matrice des coûts initiale afin de calculer le coût total de l'affectation obtenue :
+            \[
+            \boxed{
+            Z_{\text{optimal}}=
+            \sum_{i=1}^{n}c_{i,\pi(i)}
+            }
+            \]
+
+            où \(\pi(i)\) désigne la tâche attribuée à l'agent \(i\).
+
+            Il est important de calculer le coût final à partir de la matrice initiale et non de la matrice réduite.
+        \subsection{Pseudo-code de l'algorithme}
+            Le pseudo-code suivant présente les principales opérations de la méthode hongroise dans sa version classique fondée sur les réductions et la couverture des zéros.
+
+            \begin{algorithm}[H]
+                \caption{Algorithme hongrois}
+                \label{alg:hungarian}
+
+                \begin{algorithmic}[1]
+
+                    \Require Matrice des coûts $C \in \mathbb{R}^{n \times n}$
+                    \Ensure Affectation optimale $\mathcal{A}^*$ et coût minimal $Z^*$
+
+                    \Statex
+                    \State \textbf{Phase 1 : Réduction de la matrice}
+
+                    \For{$i = 1$ \textbf{ à } $n$}
+                        \State $m_i \gets \min\limits_{1 \leq j \leq n} c_{ij}$
+                        \For{$j = 1$ \textbf{ à } $n$}
+                            \State $c_{ij} \gets c_{ij} - m_i$
+                        \EndFor
+                    \EndFor
+
+                    \For{$j = 1$ \textbf{ à } $n$}
+                        \State $m_j \gets \min\limits_{1 \leq i \leq n} c_{ij}$
+                        \For{$i = 1$ \textbf{ à } $n$}
+                            \State $c_{ij} \gets c_{ij} - m_j$
+                        \EndFor
+                    \EndFor
+
+                    \Statex
+                    \State \textbf{Phase 2 : Recherche d'une affectation optimale}
+
+                    \Repeat
+                        \State Rechercher un couplage maximum de zéros indépendants.
+                        \State Construire une couverture minimale des zéros.
+                        
+                        \If{Nombre de lignes de couverture $= n$}
+                            \State Construire l'affectation complète $\mathcal{A}^*$.
+                        \Else
+                            \State $k \gets$ minimum des éléments non couverts.
+                            \State Soustraire $k$ aux éléments non couverts.
+                            \State Ajouter $k$ aux éléments doublement couverts.
+                            \State Laisser inchangés les autres éléments.
+                        \EndIf
+
+                    \Until{Une affectation complète est obtenue}
+
+                    \Statex
+                    \State \textbf{Phase 3 : Calcul du coût optimal}
+
+                    \State Calculer $Z^*$ à partir de la matrice initiale :
+                    \[
+                    Z^* = \sum_{i=1}^{n} c_{i,\pi(i)}^{\text{initial}}
+                    \]
+
+                    \State \Return $\mathcal{A}^*, Z^*$
+
+                \end{algorithmic}
+            \end{algorithm}
+        \newpage
+        \subsection{Organigramme}
+            %\centering
+
+            \begin{figure}[htbp]
+                %\centering
+
+                \begin{tikzpicture}[
+                    node distance=0.55cm and 1cm,
+                    >=Stealth,
+                    font=\small,
+                    startstop/.style={
+                        ellipse,
+                        draw=black,
+                        thick,
+                        fill=gray!10,
+                        minimum width=2cm,
+                        minimum height=0.8cm,
+                        align=center
+                    },
+                    process/.style={
+                        rectangle,
+                        draw=black,
+                        thick,
+                        fill=blue!5,
+                        minimum width=0.7cm,
+                        minimum height=0.85cm,
+                        text width=3.2cm,
+                        align=center,
+                        rounded corners=2pt
+                    },
+                    decision/.style={
+                        diamond,
+                        draw=black,
+                        thick,
+                        fill=orange!10,
+                        aspect=2.2,
+                        minimum width=3.2cm,
+                        minimum height=1.3cm,
+                        align=center,
+                        inner sep=1pt
+                    },
+                    arrow/.style={
+                        ->,
+                        thick,
+                        draw=black
+                    }
+                ]
+
+                % Début
+                \node (start) [startstop] {Début};
+
+                % Initialisation
+                \node (input) [process, below=of start]
+                    {Lire la matrice\\ des coûts $C$};
+
+                \node (square) [process, below=of input]
+                    {Équilibrer\\ la matrice \\si nécessaire};
+
+                % Réductions
+                \node (row) [process, below=of square]
+                    {Réduction\\ des lignes};
+
+                \node (col) [process, below=of row]
+                    {Réduction\\ des colonnes};
+
+                % Recherche des zéros
+                \node (zeros) [process, below=of col]
+                    {Rechercher \\un couplage \\maximum de zéros\\ indépendants};
+
+                \node (cover) [process, below=of zeros]
+                    {Construire \\la couverture\\ minimale \\des zéros};
+
+                % Test
+                \node (test) [decision, below=1.2cm of cover]
+                    {Nombre \\de lignes \\de couverture\\ $=n$ ?};
+
+                % Branche OUI
+                \node (assign) [process, below left=1.5cm and 2.2cm of test]
+                    {Construire \\l'affectation \\complète};
+
+                \node (cost) [process, below=of assign]
+                    {Calculer \\le coût dans\\ la matrice\\ initiale};
+
+                \node (finish) [startstop, below=of cost]
+                    {Fin : \\solution \\optimale};
+
+                % Branche NON
+                \node (minimum) [process, below right=1.5cm and 2.2cm of test]
+                    {Rechercher \\le plus \\petit élément \\non couvert $k$};
+
+                \node (update) [process, below=of minimum]
+                    {Soustraire $k$\\ aux éléments \\non couverts};
+
+                \node (add) [process, below=of update]
+                    {Ajouter $k$ \\aux éléments\\ doublement \\couverts};
+
+                % Connexions principales
+                \draw[arrow] (start) -- (input);
+                \draw[arrow] (input) -- (square);
+                \draw[arrow] (square) -- (row);
+                \draw[arrow] (row) -- (col);
+                \draw[arrow] (col) -- (zeros);
+                \draw[arrow] (zeros) -- (cover);
+                \draw[arrow] (cover) -- (test);
+
+                % Branche OUI
+                \draw[arrow] (test) -| node[pos=0.25, above] {Oui} (assign);
+                \draw[arrow] (assign) -- (cost);
+                \draw[arrow] (cost) -- (finish);
+
+                % Branche NON
+                \draw[arrow] (test) -| node[pos=0.25, above] {Non} (minimum);
+                \draw[arrow] (minimum) -- (update);
+                \draw[arrow] (update) -- (add);
+
+                % Boucle de répétition
+                \draw[arrow]
+                    (add.east) -- ++(1.3,0)
+                    |- ([xshift=0.5cm]zeros.east)
+                    -- (zeros.east);
+
+                \end{tikzpicture}
+
+                \caption{Organigramme de la méthode hongroise}
+                \label{fig:organigramme-hongrois}
+
+            \end{figure}
+
+    %↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Problématique↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
+    \newpage
+    %↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Objectifs du projet↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
+    \section{Traitement des cas particuliers}
+        La méthode hongroise classique est initialement présentée pour des problèmes d'affectation carrés et de minimisation. Cependant, plusieurs adaptations permettent de traiter des situations plus générales.
+        \subsection{Matrice rectangulaire (lignes ou colonnes fictives)}
+            Dans un problème réel, le nombre d'agents n'est pas nécessairement égal au nombre de tâches.
+
+            On peut donc rencontrer deux situations :
+            - Plus d'agents que de tâches : la matrice comporte davantage de lignes que de colonnes.
+            - Plus de tâches que d'agents : la matrice comporte davantage de colonnes que de lignes.
+            Or, la méthode hongroise classique nécessite une matrice carrée.
+
+            Pour résoudre ce problème, on transforme la matrice rectangulaire en une matrice carrée en ajoutant des lignes ou des colonnes fictives.
+
+            Cas 1 : nombre d'agents supérieur au nombre de tâches.
+
+            Si \(m>n\), la matrice comporte \(m\) lignes et \(n\) colonnes. On ajoute \(m-n\) colonnes fictives.
+
+            Les coûts associés aux affectations fictives sont généralement égaux à zéro lorsque les agents non affectés ne génèrent aucun coût.
+
+            Cas 2 : nombre de tâches supérieur au nombre d'agents.
+
+            Si \(n>m\), on ajoute \(n-m\) lignes fictives.
+
+            Ces lignes représentent les tâches qui ne seront pas attribuées à un agent réel.
+
+            Leur coût est généralement fixé à zéro lorsque les tâches non réalisées ne génèrent aucune pénalité.
+
+            Après cette transformation, on obtient une matrice carrée à laquelle on peut appliquer la méthode hongroise.
+
+            Il faut toutefois préciser que le choix des coûts fictifs dépend du contexte du problème. Si une tâche non réalisée entraîne une pénalité, ou si un agent non affecté représente un coût, cette valeur doit être intégrée dans la matrice fictive.
+        \subsection{Problème de maximisation(transformation en minimisation)}
+            La méthode hongroise classique est formulée pour résoudre un problème de minimisation.
+
+            Cependant, certains problèmes consistent à maximiser un gain, un bénéfice ou un rendement total.
+
+            Pour appliquer la méthode hongroise, on transforme le problème de maximisation en un problème équivalent de minimisation.
+
+            Soit \(P=(p_{ij})\) la matrice des profits, où \(p_{ij}\) représente le bénéfice obtenu en affectant l'agent \(i\) à la tâche \(j\).
+
+            On détermine la valeur maximale de la matrice :
+            \[
+            M=\max_{i,j}p_{ij}
+            \]
+
+            On construit ensuite une nouvelle matrice des coûts :
+            \[
+            \boxed{c_{ij}=M-p_{ij}}
+            \]
+
+            Cette transformation permet de convertir les profits en coûts.
+
+            En effet, pour toute affectation complète :
+            \[
+            \sum_{i=1}^{n}c_{i,\pi(i)}
+            =
+            nM-\sum_{i=1}^{n}p_{i,\pi(i)}
+            \]
+
+            Comme \(nM\) est une constante, minimiser le coût transformé revient exactement à maximiser le profit initial.
+
+            On peut alors appliquer normalement la méthode hongroise à la nouvelle matrice.
+        \subsection{Affectations interdites (coût très grand)}
+            Dans certaines situations, toutes les affectations ne sont pas autorisées.
+
+            Par exemple, un employé peut ne pas posséder les compétences nécessaires pour réaliser une tâche, ou une machine peut être incompatible avec certaines opérations.
+
+            Pour représenter ces restrictions, on attribue un coût très élevé aux affectations interdites.
+
+            On note généralement cette valeur \(M\), choisie suffisamment grande par rapport aux coûts autorisés :
+            \[
+            c_{ij}=
+            \begin{cases}
+            \text{Coût réel} & \text{si l'affectation est autorisée}\\
+            M & \text{si l'affectation est interdite}
+            \end{cases}
+            \]
+
+            L'objectif est de rendre ces affectations extrêmement défavorables afin qu'elles ne soient pas sélectionnées lorsqu'une solution réalisable existe.
+
+            Attention : l'utilisation d'un coût très grand constitue une approximation numérique de l'interdiction. Il faut choisir cette valeur avec précaution pour éviter les problèmes de débordement ou de précision numérique.
+
+            Il est également nécessaire de vérifier qu'une affectation complète respectant toutes les restrictions existe. Si aucune affectation réalisable n'existe, l'algorithme doit signaler l'absence de solution admissible plutôt que retourner une affectation interdite.
+        \subsection{Affectations optimales multiples }
+            Il est possible qu'un même problème d'affectation possède plusieurs solutions optimales.
+
+            Cela se produit lorsque différentes combinaisons d'affectations conduisent exactement au même coût total minimal.
+
+            Mathématiquement, si deux permutations distinctes \(\pi_1\) et \(\pi_2\) vérifient :
+            \[
+            \sum_{i=1}^{n}c_{i,\pi_1(i)}
+            =
+            \sum_{i=1}^{n}c_{i,\pi_2(i)}
+            =
+            Z_{\text{optimal}}
+            \]
+
+            alors le problème possède au moins deux solutions optimales.
+
+            La méthode hongroise garantit de trouver une solution optimale, mais elle ne garantit pas nécessairement de recenser toutes les solutions optimales.
+
+            Pour identifier plusieurs solutions, il faut poursuivre la recherche en explorant les différentes possibilités de sélection des zéros indépendants dans la matrice réduite, tout en vérifiant que le coût total obtenu reste égal à la valeur optimale.
+
+            Il est donc important de distinguer deux notions :
+            - Solution optimale : une affectation dont le coût total est minimal.
+            - Solutions optimales multiples : plusieurs affectations distinctes ayant exactement le même coût total minimal.
+            Cette situation montre que l'optimalité d'une solution ne signifie pas nécessairement son unicité.
+            %↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Objectifs du projet↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
+
+
 \chapter{Conception du logiciel}
+\chapter{Implémentation du logiciel en Python}
+\chapter{Tests, résultats et Perspectives}
+\chapter{Conclusion générale}
 
-\section{Architecture globale}
-\subsection{Architecture en couches (interface, logique métier, données)}
-\subsection{Décomposition en modules}
-
-\section{Choix technologiques}
-\subsection{Langage de programmation et justification}
-\subsection{Bibliothèques et frameworks}
-\subsection{Outils de développement}
-
-\section{Conception algorithmique}
-\subsection{Structures de données (matrice, zéros marqués, lignes et colonnes couvertes)}
-\subsection{Pseudo-code de l'algorithme hongrois}
-\subsection{Traitement des cas particuliers (rectangulaire, interdit, maximisation)}
-\subsection{Validation des données saisies}
-
-\section{Modélisation UML}
-\subsection{Diagramme de classes}
-\subsection{Diagrammes de séquence}
-\subsection{Diagramme d'activités du processus de résolution}
-
-\section{Conception de l'interface utilisateur}
-\subsection{Maquettes}
-\subsection{Navigation et enchaînement des écrans}
-\subsection{Affichage des étapes intermédiaires}
-
-\section{Conclusion}
-
-% =====================================================================
-% CHAPITRE 5
-% =====================================================================
-\chapter{Réalisation}
-
-\section{Environnement de développement}
-\subsection{Environnement matériel et logiciel}
-\subsection{Structure du projet et gestion de versions}
-
-\section{Implémentation du cœur de l'algorithme}
-\subsection{Fonctions de réduction de la matrice}
-\subsection{Fonctions de couverture et de marquage des zéros}
-\subsection{Ajustement et boucle d'itération}
-\subsection{Extraction de l'affectation finale}
-
-\section{Implémentation de l'application}
-\subsection{Module de saisie et d'import}
-\subsection{Module de résolution}
-\subsection{Module de visualisation et d'export}
-\subsection{Gestion des erreurs}
-
-\section{Présentation du logiciel}
-\subsection{Écran principal}
-\subsection{Écran de saisie des données}
-\subsection{Écran des résultats}
-\subsection{Mode pas à pas}
-
-\section{Difficultés rencontrées et solutions apportées}
-
-\section{Conclusion}
-
-% =====================================================================
-% CHAPITRE 6
-% =====================================================================
-\chapter{Tests, validation et résultats}
-
-\section{Stratégie de test}
-\subsection{Tests unitaires}
-\subsection{Tests d'intégration}
-\subsection{Tests d'acceptation}
-
-\section{Validation de l'exactitude}
-\subsection{Comparaison avec des exemples classiques de manuels}
-\subsection{Comparaison avec un solveur de référence}
-\subsection{Cas limites (taille 1, coûts identiques, grandes valeurs)}
-
-\section{Évaluation des performances}
-\subsection{Protocole expérimental}
-\subsection{Temps d'exécution en fonction de la taille de la matrice}
-\subsection{Comparaison avec la complexité théorique}
-
-\section{Études de cas}
-\subsection{Cas 1 : affectation d'employés à des tâches}
-\subsection{Cas 2 : affectation de machines à des travaux}
-\subsection{Cas 3 : un problème de maximisation}
-
-\section{Discussion des résultats}
-\subsection{Points forts du logiciel}
-\subsection{Limites}
-
-\section{Conclusion}
-
-% =====================================================================
-% CONCLUSION GÉNÉRALE
-% =====================================================================
-\chapter*{Conclusion générale et perspectives}
-\addcontentsline{toc}{chapter}{Conclusion générale et perspectives}
-
-\section*{Bilan du travail réalisé}
-\section*{Objectifs atteints}
-\section*{Améliorations possibles (version web ou mobile, instances de grande taille, autres algorithmes, contraintes supplémentaires)}
-
-%↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Bibliographie↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
-\chapter*{Bibliographie et webographie}
-\addcontentsline{toc}{chapter}{Bibliographie et webographie}
-%↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Bibliographie↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
 
 
 \end{document}
