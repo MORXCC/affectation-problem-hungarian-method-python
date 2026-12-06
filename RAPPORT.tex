@@ -436,15 +436,16 @@ M. Dr. MBARKI Abderrahim.\\
 
             La condition d'arrêt est atteinte lorsque l'on peut sélectionner \(n\) zéros indépendants dans une matrice de dimension \(n\times n\).
         \subsection{Étapes détaillées}
-            A. Étape 0 : préparation (matrice carrée, minimisation)
+            \textbf{A. Étape 0 :} préparation (matrice carrée, minimisation)
             On commence par représenter le problème sous la forme d'une matrice carrée \(C\), où chaque élément \(c_{ij}\) représente le coût d'affectation de l'agent \(i\) à la tâche \(j\).
 
             La méthode classique considère un problème de minimisation.
 
             Si la matrice n'est pas carrée, elle doit être équilibrée en ajoutant des lignes ou des colonnes fictives, selon le cas. Les coûts associés à ces éléments fictifs sont généralement fixés à zéro lorsque les affectations supplémentaires ne représentent aucune dépense.
 
-            À ce stade, la matrice est prête à être traitée par l'algorithme.
-            B. Étape 1 : réduction des lignes
+            À ce stade, la matrice est prête à être traitée par l'algorithme.\\
+
+            \textbf{B. Étape 1 :} réduction des lignes
             Pour chaque ligne \(i\), on recherche son plus petit élément :
             \[
             m_i=\min_{1\leq j\leq n}c_{ij}
@@ -457,8 +458,9 @@ M. Dr. MBARKI Abderrahim.\\
 
             Cette opération garantit que chaque ligne contient au moins un zéro.
 
-            Elle ne modifie pas l'affectation optimale, car une même constante est soustraite à toutes les solutions réalisables utilisant cette ligne.
-            C. Étape 2 : réduction des colonnes
+            Elle ne modifie pas l'affectation optimale, car une même constante est soustraite à toutes les solutions réalisables utilisant cette ligne.\\
+
+            \textbf{C. Étape 2 :} réduction des colonnes
             Après la réduction des lignes, on applique une opération similaire aux colonnes.
 
             Pour chaque colonne \(j\), on détermine son minimum :
@@ -473,8 +475,9 @@ M. Dr. MBARKI Abderrahim.\\
 
             À l'issue de cette opération, chaque ligne et chaque colonne contient au moins un zéro.
 
-            La matrice obtenue constitue la matrice réduite utilisée dans les étapes suivantes.
-            D. Étape 3 : couverture des zéros par un nombre minimal de lignes
+            La matrice obtenue constitue la matrice réduite utilisée dans les étapes suivantes.\\
+
+            \textbf{D. Étape 3 :} couverture des zéros par un nombre minimal de lignes
             Cette étape consiste à déterminer le nombre minimal de lignes horizontales et verticales nécessaires pour couvrir tous les zéros de la matrice.
 
             Selon le théorème de Kőnig, dans un graphe biparti, le nombre maximal de sommets d'un couplage est égal au nombre minimal de sommets nécessaires pour couvrir toutes les arêtes.
@@ -522,8 +525,9 @@ M. Dr. MBARKI Abderrahim.\\
             - Une ligne verticale sur chaque colonne qui a été marquée.
             Les lignes obtenues couvrent tous les zéros de la matrice et leur nombre est minimal.
 
-            On peut alors déterminer si une affectation complète est possible.
-            E. Étape 4 : test d'optimalité
+            On peut alors déterminer si une affectation complète est possible.\\
+
+            \textbf{E. Étape 4 :} test d'optimalité
             Après avoir effectué la couverture minimale, on compte le nombre de lignes tracées.
 
             Deux situations peuvent se présenter :
@@ -548,8 +552,9 @@ M. Dr. MBARKI Abderrahim.\\
 
             Il faut alors modifier la matrice afin de créer de nouveaux zéros.
 
-            On passe donc à l'étape suivante.
-            F. Étape 5 : modification de la matrice
+            On passe donc à l'étape suivante.\\
+
+            \textbf{F. Étape 5 :} modification de la matrice
             Lorsque le nombre de lignes de couverture est inférieur à \(n\), on procède à une transformation de la matrice afin d'augmenter le nombre de possibilités d'affectation.
 
             a. Recherche du plus petit élément non couvert
@@ -584,8 +589,9 @@ M. Dr. MBARKI Abderrahim.\\
 
             Cette transformation conserve l'équivalence du problème d'affectation et permet de faire apparaître au moins un nouveau zéro parmi les éléments précédemment non couverts.
 
-            Après cette modification, on reprend la procédure de recherche et de couverture des zéros à l'étape 3.
-            G. Étape 6 : construction de l'affectation finale
+            Après cette modification, on reprend la procédure de recherche et de couverture des zéros à l'étape 3.\\
+
+            \textbf{G. Étape 6 :} construction de l'affectation finale
             Lorsque le nombre minimal de lignes de couverture atteint \(n\), on peut construire une affectation complète en sélectionnant \(n\) zéros indépendants.
 
             Chaque ligne doit contenir exactement un zéro sélectionné et chaque colonne doit également contenir exactement un zéro sélectionné.
@@ -662,12 +668,11 @@ M. Dr. MBARKI Abderrahim.\\
 
                 \end{algorithmic}
             \end{algorithm}
-        \newpage
+        
         \subsection{Organigramme}
-            %\centering
+            
 
-            \begin{figure}[htbp]
-                %\centering
+            \begin{figure}[H]
 
                 \begin{tikzpicture}[
                     node distance=0.55cm and 1cm,
@@ -800,19 +805,21 @@ M. Dr. MBARKI Abderrahim.\\
             Dans un problème réel, le nombre d'agents n'est pas nécessairement égal au nombre de tâches.
 
             On peut donc rencontrer deux situations :
-            - Plus d'agents que de tâches : la matrice comporte davantage de lignes que de colonnes.
-            - Plus de tâches que d'agents : la matrice comporte davantage de colonnes que de lignes.
+            \begin{itemize}
+            \item Plus d'agents que de tâches : la matrice comporte davantage de lignes que de colonnes.
+            \item Plus de tâches que d'agents : la matrice comporte davantage de colonnes que de lignes.
+            \end{itemize}
             Or, la méthode hongroise classique nécessite une matrice carrée.
 
             Pour résoudre ce problème, on transforme la matrice rectangulaire en une matrice carrée en ajoutant des lignes ou des colonnes fictives.
 
-            Cas 1 : nombre d'agents supérieur au nombre de tâches.
+            \textbf{Cas 1 :} nombre d'agents supérieur au nombre de tâches.
 
             Si \(m>n\), la matrice comporte \(m\) lignes et \(n\) colonnes. On ajoute \(m-n\) colonnes fictives.
 
             Les coûts associés aux affectations fictives sont généralement égaux à zéro lorsque les agents non affectés ne génèrent aucun coût.
 
-            Cas 2 : nombre de tâches supérieur au nombre d'agents.
+            \textbf{Cas 2 :} nombre de tâches supérieur au nombre d'agents.
 
             Si \(n>m\), on ajoute \(n-m\) lignes fictives.
 
