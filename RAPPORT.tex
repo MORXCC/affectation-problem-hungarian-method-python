@@ -1,4 +1,3 @@
-
 \documentclass[12pt,a4paper,oneside]{report}
 
 
@@ -423,192 +422,160 @@ M. Dr. MBARKI Abderrahim.\\
     %↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Contexte du projet↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
 
     %↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Problématique↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
-    \section{Description de l'algorithme}
-        La méthode hongroise est un algorithme itératif qui permet de déterminer une affectation optimale à partir d'une matrice de coûts.
+		\vspace{\fill}
+                \section{Description de l'algorithme}
+                \subsection{Définition et objectif}
 
-        Son principe consiste à transformer progressivement cette matrice, tout en conservant l'optimalité du problème, jusqu'à obtenir suffisamment de zéros indépendants pour construire une affectation complète.
-        \subsection{Vue d'ensemble}
-            L'algorithme hongrois repose sur trois grandes idées :
-            1. Réduction de la matrice : transformer la matrice initiale en une matrice réduite en faisant apparaître des zéros.
-            2. Recherche d'une affectation : sélectionner un ensemble maximal de zéros indépendants, c'est-à-dire sans répétition de ligne ni de colonne.
-            3. Amélioration de la matrice : lorsque l'affectation complète n'est pas encore possible, modifier les éléments de la matrice afin de créer de nouveaux zéros et poursuivre la recherche.
-            Le processus se répète jusqu'à ce qu'une affectation complète soit obtenue.
+            L'algorithme de König, également appelé \textbf{méthode hongroise}, est une méthode d'optimisation combinatoire qui permet de résoudre les problèmes d'affectation.
 
-            La condition d'arrêt est atteinte lorsque l'on peut sélectionner \(n\) zéros indépendants dans une matrice de dimension \(n\times n\).
-        \subsection{Étapes détaillées}
-            \textbf{A. Étape 0 :} préparation (matrice carrée, minimisation)
-            On commence par représenter le problème sous la forme d'une matrice carrée \(C\), où chaque élément \(c_{ij}\) représente le coût d'affectation de l'agent \(i\) à la tâche \(j\).
+            Son objectif est de trouver une affectation optimale entre plusieurs agents et plusieurs tâches.
 
-            La méthode classique considère un problème de minimisation.
+            Il existe deux types de problèmes :
+            \begin{itemize}
+                \item \textbf{Problème de minimisation :} chercher à minimiser le coût total d'affectation.
+                \item \textbf{Problème de maximisation :} chercher à maximiser le gain ou le bénéfice total.
+            \end{itemize}
 
-            Si la matrice n'est pas carrée, elle doit être équilibrée en ajoutant des lignes ou des colonnes fictives, selon le cas. Les coûts associés à ces éléments fictifs sont généralement fixés à zéro lorsque les affectations supplémentaires ne représentent aucune dépense.
+            La méthode hongroise nécessite une matrice carrée. Si la matrice initiale n'est pas carrée, il faut d'abord l'équilibrer.
 
-            À ce stade, la matrice est prête à être traitée par l'algorithme.\\
+            \subsection{Problème de minimisation}
 
-            \textbf{B. Étape 1 :} réduction des lignes
-            Pour chaque ligne \(i\), on recherche son plus petit élément :
+            \subsubsection{Préparation de la matrice}
+
+            \textbf{Cas 1 : Matrice carrée}
+
+            Lorsque le nombre de lignes est égal au nombre de colonnes, on conserve directement la matrice initiale. On peut passer à la première étape de la méthode.
+
+            \textbf{Cas 2 : Matrice non carrée}
+
+            Lorsque le nombre de lignes est différent du nombre de colonnes, on doit transformer la matrice en une matrice carrée.
+
+            Deux situations sont possibles :
+
+            \begin{itemize}
+                \item \textbf{Nombre de lignes supérieur au nombre de colonnes :} on ajoute des colonnes fictives jusqu'à obtenir une matrice carrée. Les éléments des colonnes fictives sont égaux à zéro.
+                \item \textbf{Nombre de colonnes supérieur au nombre de lignes :} on ajoute des lignes fictives jusqu'à obtenir une matrice carrée. Les éléments des lignes fictives sont égaux à zéro.
+            \end{itemize}
+
+            Une fois la matrice équilibrée, on peut commencer la méthode hongroise.
+	\vspace{\fill}
+	\newpage
+            \subsubsection{Les étapes de la méthode hongroise}
+
+            \textbf{Étape 1 : Réduction des lignes}
+
+            Pour chaque ligne :
+            \begin{enumerate}
+                \item On cherche le plus petit élément de la ligne.
+                \item On soustrait ce minimum à tous les éléments de la même ligne.
+            \end{enumerate}
+
+            L'objectif est d'obtenir au moins un zéro dans chaque ligne.\\
+
+            \textbf{Étape 2 : Réduction des colonnes}
+
+            Pour chaque colonne :
+            \begin{enumerate}
+                \item On cherche le plus petit élément de la colonne.
+                \item On soustrait ce minimum à tous les éléments de la même colonne.
+            \end{enumerate}
+
+            L'objectif est d'obtenir au moins un zéro dans chaque colonne.\\
+
+            \textbf{Étape 3 : Couverture minimale des zéros (théorème de König)}
+
+            On cherche à couvrir tous les zéros de la matrice en utilisant le nombre minimal de droites horizontales et verticales.
+
+            On compte ensuite le nombre de droites utilisées et on le compare à l'ordre de la matrice.
+
+            \begin{itemize}
+                \item \textbf{Si le nombre de droites est égal à l'ordre de la matrice :} la condition d'optimalité est satisfaite. On passe à l'affectation.
+                \item \textbf{Si le nombre de droites est inférieur à l'ordre de la matrice :} la condition d'optimalité n'est pas satisfaite. On doit modifier la matrice.
+            \end{itemize}
+
+            \textbf{Étape 4 : Modification de la matrice}
+
+            Lorsque le nombre de droites est inférieur à l'ordre de la matrice :
+            \begin{enumerate}
+                \item On repère le plus petit élément non couvert par les droites.
+                \item On soustrait cet élément à tous les éléments non couverts.
+                \item On ajoute cet élément aux éléments situés à l'intersection de deux droites.
+                \item On laisse inchangés les éléments couverts par une seule droite.
+            \end{enumerate}
+
+            Après cette transformation, on retourne à l'étape de couverture minimale des zéros. On répète cette opération jusqu'à satisfaire la condition d'optimalité.\\
+
+            \textbf{Étape 5 : Affectation optimale}
+
+            Lorsque le nombre de droites est égal à l'ordre de la matrice, on procède à l'affectation.
+
+            On sélectionne les zéros de manière à respecter les conditions suivantes :
+            \begin{itemize}
+                \item Un seul zéro sélectionné par ligne.
+                \item Un seul zéro sélectionné par colonne.
+                \item Chaque agent est affecté à une seule tâche.
+                \item Chaque tâche est affectée à un seul agent.
+            \end{itemize}
+
+            On revient ensuite à la matrice initiale pour calculer le coût total de l'affectation.
+
+            \subsection{Problème de maximisation}
+
+            Dans un problème de maximisation, l'objectif est de trouver l'affectation qui donne le gain total le plus élevé.
+
+            La méthode hongroise classique étant basée sur la minimisation, on doit d'abord transformer la matrice de gains en une matrice de coûts.
+
+            \subsubsection{Transformation de la matrice}
+
+            On transforme chaque élément de la matrice initiale selon la formule :
+
             \[
-            m_i=\min_{1\leq j\leq n}c_{ij}
+            \boxed{C'_{ij}=C_{\max}-C_{ij}}
             \]
 
-            On soustrait ensuite cette valeur à tous les éléments de la ligne concernée :
-            \[
-            \boxed{c_{ij}^{(1)}=c_{ij}-m_i}
-            \]
+            Avec :
+            \begin{itemize}
+                \item $C_{ij}$ : élément de la matrice initiale.
+                \item $C_{\max}$ : plus grand élément de la matrice.
+                \item $C'_{ij}$ : élément de la nouvelle matrice.
+            \end{itemize}
 
-            Cette opération garantit que chaque ligne contient au moins un zéro.
+            Cette transformation permet de convertir le problème de maximisation en un problème de minimisation équivalent.
 
-            Elle ne modifie pas l'affectation optimale, car une même constante est soustraite à toutes les solutions réalisables utilisant cette ligne.\\
+            \subsubsection{Préparation de la matrice}
 
-            \textbf{C. Étape 2 :} réduction des colonnes
-            Après la réduction des lignes, on applique une opération similaire aux colonnes.
+            Après la transformation, on vérifie si la matrice est carrée.
 
-            Pour chaque colonne \(j\), on détermine son minimum :
-            \[
-            m_j=\min_{1\leq i\leq n}c_{ij}^{(1)}
-            \]
+            \begin{itemize}
+                \item \textbf{Matrice carrée :} on conserve directement la matrice transformée.
+                \item \textbf{Matrice non carrée :} on ajoute des lignes ou des colonnes fictives contenant des zéros pour obtenir une matrice carrée.
+            \end{itemize}
 
-            Puis, on soustrait cette valeur à tous les éléments de la colonne :
-            \[
-            \boxed{c_{ij}^{(2)}=c_{ij}^{(1)}-m_j}
-            \]
+            Plus précisément :
+            \begin{itemize}
+                \item Si le nombre de lignes est supérieur au nombre de colonnes, on ajoute des colonnes fictives.
+                \item Si le nombre de colonnes est supérieur au nombre de lignes, on ajoute des lignes fictives.
+            \end{itemize}
 
-            À l'issue de cette opération, chaque ligne et chaque colonne contient au moins un zéro.
+            \subsubsection{Application de la méthode hongroise}
 
-            La matrice obtenue constitue la matrice réduite utilisée dans les étapes suivantes.\\
+            Une fois la matrice transformée et équilibrée, on applique exactement les mêmes étapes que pour un problème de minimisation :
 
-            \textbf{D. Étape 3 :} couverture des zéros par un nombre minimal de lignes
-            Cette étape consiste à déterminer le nombre minimal de lignes horizontales et verticales nécessaires pour couvrir tous les zéros de la matrice.
+            \begin{enumerate}
+                \item Réduction des lignes.
+                \item Réduction des colonnes.
+                \item Couverture minimale des zéros.
+                \item Vérification de la condition d'optimalité.
+                \item Modification de la matrice si nécessaire.
+                \item Affectation optimale.
+            \end{enumerate}
 
-            Selon le théorème de Kőnig, dans un graphe biparti, le nombre maximal de sommets d'un couplage est égal au nombre minimal de sommets nécessaires pour couvrir toutes les arêtes.
+            \subsubsection{Calcul du résultat final}
 
-            Dans le contexte du problème d'affectation, cela signifie que :
-            \[
-            \boxed{
-            \text{Nombre maximal de zéros indépendants}
-            =
-            \text{Nombre minimal de lignes de couverture}
-            }
-            \]
+            Après avoir déterminé l'affectation optimale, on revient à la matrice initiale de gains.
 
-            Pour effectuer cette couverture, on utilise une procédure de marquage permettant de construire une couverture minimale.
-
-            a. Recherche d'une affectation initiale de zéros
-
-            On commence par rechercher un ensemble de zéros indépendants dans la matrice.
-
-            On sélectionne un zéro et on l'encadre, à condition qu'aucun autre zéro encadré ne se trouve sur la même ligne ou la même colonne.
-
-            On répète cette opération jusqu'à ce qu'il ne soit plus possible d'ajouter un zéro indépendant.
-
-            Les zéros encadrés représentent les affectations provisoires, tandis que les autres zéros restent disponibles pour les étapes suivantes.
-
-            b. Marquage des lignes sans zéro encadré
-
-            On marque toutes les lignes qui ne contiennent aucun zéro encadré.
-
-            Ces lignes constituent le point de départ de la procédure de marquage.
-
-            c. Marquage des colonnes et lignes liées
-
-            On applique ensuite les règles suivantes de manière répétée :
-            - Marquer toute colonne contenant un zéro non encadré situé sur une ligne déjà marquée.
-            - Marquer toute ligne contenant un zéro encadré situé dans une colonne déjà marquée.
-            On répète ces deux opérations jusqu'à ce qu'aucun nouveau marquage ne soit possible.
-
-            Cette procédure permet de mettre en évidence les relations entre les zéros encadrés et non encadrés.
-
-            d. Tracé des lignes de couverture
-
-            Une fois le marquage terminé, on trace :
-            - Une ligne horizontale sur chaque ligne qui n'a pas été marquée.
-            - Une ligne verticale sur chaque colonne qui a été marquée.
-            Les lignes obtenues couvrent tous les zéros de la matrice et leur nombre est minimal.
-
-            On peut alors déterminer si une affectation complète est possible.\\
-
-            \textbf{E. Étape 4 :} test d'optimalité
-            Après avoir effectué la couverture minimale, on compte le nombre de lignes tracées.
-
-            Deux situations peuvent se présenter :
-
-            Premier cas : le nombre de lignes est égal à \(n\).
-            \[
-            N_{\text{lignes}}=n
-            \]
-
-            D'après le théorème de Kőnig, la matrice contient alors \(n\) zéros indépendants.
-
-            Il est donc possible de construire une affectation complète à partir des zéros de la matrice.
-
-            L'algorithme passe à la construction de la solution finale.
-
-            Deuxième cas : le nombre de lignes est strictement inférieur à \(n\).
-            \[
-            N_{\text{lignes}}<n
-            \]
-
-            Le nombre de zéros indépendants est insuffisant pour obtenir une affectation complète.
-
-            Il faut alors modifier la matrice afin de créer de nouveaux zéros.
-
-            On passe donc à l'étape suivante.\\
-
-            \textbf{F. Étape 5 :} modification de la matrice
-            Lorsque le nombre de lignes de couverture est inférieur à \(n\), on procède à une transformation de la matrice afin d'augmenter le nombre de possibilités d'affectation.
-
-            a. Recherche du plus petit élément non couvert
-
-            On identifie tous les éléments qui ne sont traversés par aucune ligne de couverture.
-
-            Parmi ces éléments, on recherche le plus petit :
-            \[
-            \boxed{
-            k=\min\{c_{ij}\mid c_{ij}
-            \text{ est non couvert}\}
-            }
-            \]
-
-            La valeur \(k\) est nécessairement strictement positive, puisque tous les zéros sont couverts.
-
-            b. Mise à jour des éléments
-
-            On applique ensuite les opérations suivantes :
-            - Éléments non couverts : on soustrait \(k\) à chaque élément non couvert.
-            - Éléments couverts une seule fois : on ne les modifie pas.
-            - Éléments couverts deux fois : on ajoute \(k\) aux éléments situés aux intersections de deux lignes de couverture.
-            La nouvelle matrice est ainsi obtenue :
-            \[
-            c'_{ij}=
-            \begin{cases}
-            c_{ij}-k & \text{si l'élément est non couvert}\\
-            c_{ij}+k & \text{si l'élément est doublement couvert}\\
-            c_{ij} & \text{si l'élément est couvert une seule fois}
-            \end{cases}
-            \]
-
-            Cette transformation conserve l'équivalence du problème d'affectation et permet de faire apparaître au moins un nouveau zéro parmi les éléments précédemment non couverts.
-
-            Après cette modification, on reprend la procédure de recherche et de couverture des zéros à l'étape 3.\\
-
-            \textbf{G. Étape 6 :} construction de l'affectation finale
-            Lorsque le nombre minimal de lignes de couverture atteint \(n\), on peut construire une affectation complète en sélectionnant \(n\) zéros indépendants.
-
-            Chaque ligne doit contenir exactement un zéro sélectionné et chaque colonne doit également contenir exactement un zéro sélectionné.
-
-            On obtient ainsi une correspondance entre les agents et les tâches.
-
-            Il reste ensuite à revenir à la matrice des coûts initiale afin de calculer le coût total de l'affectation obtenue :
-            \[
-            \boxed{
-            Z_{\text{optimal}}=
-            \sum_{i=1}^{n}c_{i,\pi(i)}
-            }
-            \]
-
-            où \(\pi(i)\) désigne la tâche attribuée à l'agent \(i\).
-
-            Il est important de calculer le coût final à partir de la matrice initiale et non de la matrice réduite.
+            On calcule la somme des gains correspondant aux affectations retenues. On obtient ainsi le gain maximal.
+	\newpage
         \subsection{Pseudo-code de l'algorithme}
             Le pseudo-code suivant présente les principales opérations de la méthode hongroise dans sa version classique fondée sur les réductions et la couverture des zéros.
 
