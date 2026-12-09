@@ -1,35 +1,45 @@
 \documentclass[12pt,a4paper,oneside]{report}
 
-
 %↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Packages↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
+% Encodage / polices (compatible pdfLaTeX, XeLaTeX et LuaLaTeX)
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+\fi
 \usepackage[french]{babel}
-\usepackage{lmodern}
+\usepackage[none]{hyphenat}
+
+% Mise en page
 \usepackage{geometry}
-\usepackage{graphicx}
-\usepackage{float}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+
+% Maths, tableaux, flottants
+\usepackage{amsmath,amssymb}
 \usepackage{array}
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{longtable}
-\usepackage{amsmath,amssymb}
-\usepackage{xcolor}
-\usepackage{hyperref}
-\usepackage{titlesec}
+\usepackage{graphicx}
+\usepackage{float}
 \usepackage{caption}
 \usepackage{subcaption}
-\usepackage{listings}
-\usepackage{fancyhdr}
 \usepackage{enumitem}
-\usepackage{setspace}
 \usepackage{csquotes}
+
+% Couleurs (une seule fois, avec l'option table pour \rowcolor / \cellcolor)
+\usepackage[table]{xcolor}
+\usepackage[normalem]{ulem}
+
+% Code, algorithmes, schémas
 \usepackage{listings}
-\usepackage{xcolor}
-\usepackage[none]{hyphenat}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
-\usepackage{float}
 \usepackage{tikz}
 \usetikzlibrary{
     shapes.geometric,
@@ -37,8 +47,20 @@
     positioning,
     calc
 }
+
+% hyperref : toujours en dernier
+\usepackage{hyperref}
+
+\definecolor{entete}{HTML}{F1F5F9}
+\definecolor{barre}{HTML}{FEF08A}
+\definecolor{doublebarre}{HTML}{FBCFE8}
+\definecolor{accent}{HTML}{1E3A8A}
+
+\newcommand{\enc}[1]{\fbox{\textbf{#1}}}
+\newcommand{\barzero}{\sout{0}}
 %↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Packages↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
 
+%↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Réglages↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
 \lstdefinestyle{clean}{
   language=Python,
   basicstyle=\ttfamily\small,
@@ -55,8 +77,9 @@
 }
 \lstset{style=clean}
 \renewcommand{\lstlistingname}{Code source}
-%↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Réglages↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
+
 \geometry{
+    a4paper,
     top=2cm,
     bottom=2.5cm,
     left=2.5cm,
@@ -64,8 +87,8 @@
 }
 \hypersetup{
     colorlinks=true,
-    linkcolor=,
-    citecolor=,
+    linkcolor=black,
+    citecolor=black,
     urlcolor=blue,
     pdftitle={Rapport de projet},
     pdfauthor={MORO Ahmed}
@@ -80,17 +103,6 @@
 
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
-\lstset{
-    basicstyle=\ttfamily\small,
-    keywordstyle=\bfseries,
-    commentstyle=\itshape,
-    stringstyle=,
-    numbers=left,
-    numberstyle=\tiny,
-    breaklines=true,
-    frame=single,
-    captionpos=b
-}
 %↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Réglages↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
 
 \begin{document}
@@ -98,7 +110,13 @@
 %↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Page 1↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
 \begin{titlepage}
 \begin{center}
-\includegraphics[width=5cm]{images/logo-ensao.png}\\ %logo_ensa_oujda
+% Le logo est facultatif à la compilation : si le fichier est absent,
+% un cadre de remplacement est affiché au lieu de bloquer la compilation.
+\IfFileExists{images/logo-ensao.png}{%
+  \includegraphics[width=5cm]{images/logo-ensao.png}\\ %logo_ensa_oujda
+}{%
+  \fbox{\parbox[c][2.5cm][c]{5cm}{\centering\textit{Logo ENSAO}}}\\
+}
 \vspace{1cm}
 {\Large \textbf{ÉCOLE NATIONALE DES SCIENCES}}\\
 \vspace{0.2cm}
@@ -149,14 +167,14 @@ M. Dr. MBARKI Abderrahim.\\
 
 \newpage
 \chapter{Introduction générale}
-    %↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Abstract↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
-    \section{Abstrait}
+    %↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Résumé↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
+    \section{Résumé}
         Ce projet porte sur l'implémentation de l'algorithme hongrois, une méthode mathématique permettant de résoudre de manière optimale les problèmes d'affectation.\\
 
         \textbf{Classification AMS du sujet : }90B80 ; 90C27 ; 90-04 ; 90C05\\
 
         \textbf{Mots clés : }Algorithme hongrois, Problème d'affectation, Optimisation combinatoire, Programmation linéaire, Recherche opérationnelle, Matrice des coûts, Affectation optimale.
-    %↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Abstract↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
+    %↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Résumé↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
 
     %↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Contexte du projet↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
     \section{Contexte du projet}
@@ -199,7 +217,7 @@ M. Dr. MBARKI Abderrahim.\\
         \subsection{Travaux de König et Egerváry}
             Les fondements mathématiques de la méthode hongroise trouvent leur origine dans les travaux de deux mathématiciens hongrois : Dénes Kőnig et Jenő Egerváry.\\
 
-            En 1916, Dénes Kőnig établit un résultat fondamental de la théorie des graphes, connu sous le nom de théorème de Kőnig. Celui-ci affirme que, dans un graphe biparti, la taille maximale d'un couplage est égale à la taille minimale d'une couverture par sommets.\\
+            En 1931, Dénes Kőnig établit un résultat fondamental de la théorie des graphes, connu sous le nom de théorème de Kőnig. Celui-ci affirme que, dans un graphe biparti, la taille maximale d'un couplage est égale à la taille minimale d'une couverture par sommets.\\
 
             Un couplage est un ensemble d'arêtes ne partageant aucun sommet, tandis qu'une couverture par sommets est un ensemble de sommets contenant au moins une extrémité de chaque arête.\\
 
@@ -221,7 +239,7 @@ M. Dr. MBARKI Abderrahim.\\
                 \end{itemize}
 
             Ces opérations permettent de créer des zéros sans modifier la structure des solutions optimales du problème.\\
-            
+
             Kuhn propose ainsi une procédure systématique permettant de déterminer une affectation optimale à partir d'une matrice de coûts.
         \subsection{Apports de Munkres (1957) et variantes ultérieures}
                 En 1957, James Munkres publie un article intitulé \textit{Algorithms for the Assignment and Transportation Problems}. Il étudie les algorithmes de résolution des problèmes d'affectation et de transport, notamment la méthode proposée par Kuhn.\\
@@ -233,7 +251,7 @@ M. Dr. MBARKI Abderrahim.\\
                 Par la suite, plusieurs variantes et améliorations ont été proposées afin de faciliter son implémentation informatique et d'étendre son utilisation à différentes configurations : matrices rectangulaires, problèmes de maximisation et contraintes d'affectation.
     %↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑ Historique↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
     \newpage
-    %↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Contexte du projet↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
+    %↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Fondements théoriques↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
     \section{Fondements théoriques}
         Pour comprendre le fonctionnement de la méthode hongroise, il est nécessaire d'étudier les propriétés mathématiques qui garantissent qu'une transformation de la matrice des coûts ne modifie pas la valeur de la solution optimale.
         \subsection{Propriété d'invariance de la solution optimale}
@@ -323,9 +341,12 @@ M. Dr. MBARKI Abderrahim.\\
             Ces trois zéros sont indépendants, puisqu'ils appartiennent à des lignes et des colonnes distinctes.
 
             Ils permettent de construire une affectation complète :
-            - Agent 1 : tâche 1.
-            - Agent 2 : tâche 3.
-            - Agent 3 : tâche 2.
+            \begin{itemize}
+                \item Agent 1 : tâche 1.
+                \item Agent 2 : tâche 3.
+                \item Agent 3 : tâche 2.
+            \end{itemize}
+
             L'existence de \(n\) zéros indépendants dans une matrice réduite permet d'obtenir une affectation optimale du problème initial.
 
             Toutefois, si le nombre de zéros indépendants est inférieur à \(n\), la matrice doit être modifiée afin de faire apparaître de nouvelles possibilités d'affectation.
@@ -333,7 +354,8 @@ M. Dr. MBARKI Abderrahim.\\
             La méthode hongroise peut également être comprise à travers la théorie de la dualité en programmation linéaire.
 
             Cette interprétation permet de justifier mathématiquement pourquoi les opérations réalisées sur la matrice conduisent à une solution optimale.
-            A. Problème dual
+
+            \subsubsection*{A. Problème dual}
             Le problème d'affectation peut être formulé comme un programme linéaire :
             \[
             \min \sum_{i=1}^{n}\sum_{j=1}^{n}c_{ij}x_{ij}
@@ -373,7 +395,8 @@ M. Dr. MBARKI Abderrahim.\\
             où \(u_i\) et \(v_j\) sont des variables duales associées respectivement aux contraintes des lignes et des colonnes.
 
             Il est important de noter que ces variables duales sont libres en signe, puisqu'elles proviennent de contraintes d'égalité dans le problème primal.
-            B. Potentiels et coûts réduits
+
+            \subsubsection*{B. Potentiels et coûts réduits}
             Les variables \(u_i\) et \(v_j\) sont appelées potentiels.
 
             À partir de ces potentiels, on définit le coût réduit d'une affectation par :
@@ -396,7 +419,8 @@ M. Dr. MBARKI Abderrahim.\\
             Les zéros de la matrice réduite correspondent précisément aux affectations dont les coûts réduits sont nuls.
 
             Ainsi, les opérations de réduction des lignes et des colonnes peuvent être interprétées comme une mise à jour des potentiels du problème dual.
-            C. Conditions des écarts complémentaires
+
+            \subsubsection*{C. Conditions des écarts complémentaires}
             Le théorème des écarts complémentaires permet de caractériser les conditions d'optimalité à partir des solutions primale et duale.
 
             Pour chaque couple \((i,j)\), on a :
@@ -419,12 +443,11 @@ M. Dr. MBARKI Abderrahim.\\
 
             Cette interprétation constitue une justification théorique essentielle de la méthode hongroise.
 
-    %↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Contexte du projet↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
+    %↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Fondements théoriques↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
 
-    %↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Problématique↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
-		\vspace{\fill}
-                \section{Description de l'algorithme}
-                \subsection{Définition et objectif}
+    %↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Description de l'algorithme↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
+    \section{Description de l'algorithme}
+        \subsection{Définition et objectif}
 
             L'algorithme de König, également appelé \textbf{méthode hongroise}, est une méthode d'optimisation combinatoire qui permet de résoudre les problèmes d'affectation.
 
@@ -458,8 +481,7 @@ M. Dr. MBARKI Abderrahim.\\
             \end{itemize}
 
             Une fois la matrice équilibrée, on peut commencer la méthode hongroise.
-	\vspace{\fill}
-	\newpage
+	
             \subsubsection{Les étapes de la méthode hongroise}
 
             \textbf{Étape 1 : Réduction des lignes}
@@ -575,7 +597,7 @@ M. Dr. MBARKI Abderrahim.\\
             Après avoir déterminé l'affectation optimale, on revient à la matrice initiale de gains.
 
             On calcule la somme des gains correspondant aux affectations retenues. On obtient ainsi le gain maximal.
-	\newpage
+	
         \subsection{Pseudo-code de l'algorithme}
             Le pseudo-code suivant présente les principales opérations de la méthode hongroise dans sa version classique fondée sur les réductions et la couverture des zéros.
 
@@ -611,7 +633,7 @@ M. Dr. MBARKI Abderrahim.\\
                     \Repeat
                         \State Rechercher un couplage maximum de zéros indépendants.
                         \State Construire une couverture minimale des zéros.
-                        
+
                         \If{Nombre de lignes de couverture $= n$}
                             \State Construire l'affectation complète $\mathcal{A}^*$.
                         \Else
@@ -632,17 +654,15 @@ M. Dr. MBARKI Abderrahim.\\
                     \]
 
                     \State \Return $\mathcal{A}^*, Z^*$
-
                 \end{algorithmic}
             \end{algorithm}
-        
+	\newpage
+
         \subsection{Organigramme}
-            
-
             \begin{figure}[H]
-
+                \centering
                 \begin{tikzpicture}[
-                    node distance=0.55cm and 1cm,
+                    node distance=0.5cm and 0.5cm,
                     >=Stealth,
                     font=\small,
                     startstop/.style={
@@ -708,11 +728,11 @@ M. Dr. MBARKI Abderrahim.\\
                     {Construire \\la couverture\\ minimale \\des zéros};
 
                 % Test
-                \node (test) [decision, below=1.2cm of cover]
+                \node (test) [decision, below=0.5cm of cover]
                     {Nombre \\de lignes \\de couverture\\ $=n$ ?};
 
                 % Branche OUI
-                \node (assign) [process, below left=1.5cm and 2.2cm of test]
+                \node (assign) [process, below left=0.5cm and 2.2cm of test]
                     {Construire \\l'affectation \\complète};
 
                 \node (cost) [process, below=of assign]
@@ -722,7 +742,7 @@ M. Dr. MBARKI Abderrahim.\\
                     {Fin : \\solution \\optimale};
 
                 % Branche NON
-                \node (minimum) [process, below right=1.5cm and 2.2cm of test]
+                \node (minimum) [process, below right=0.5cm and 2.2cm of test]
                     {Rechercher \\le plus \\petit élément \\non couvert $k$};
 
                 \node (update) [process, below=of minimum]
@@ -763,9 +783,158 @@ M. Dr. MBARKI Abderrahim.\\
 
             \end{figure}
 
-    %↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Problématique↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
+    %↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Description de l'algorithme↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
     \newpage
-    %↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Objectifs du projet↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
+
+    \section{Application de l'algorithme}
+            \subsection{Tableau initial des coûts ($M_0$)}
+
+Le problème consiste à affecter chaque machine/personne $M_i$ ($i \in \{1,\dots,5\}$) à une tâche $T_j$ ($j \in \{1,\dots,5\}$) de manière à minimiser le coût total d'affectation.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\rowcolor{entete} & \textbf{$T_1$} & \textbf{$T_2$} & \textbf{$T_3$} & \textbf{$T_4$} & \textbf{$T_5$} \\ \hline
+\textbf{$M_1$} & 17 & 15 & 9 & 5 & 12 \\ \hline
+\textbf{$M_2$} & 16 & 16 & 10 & 5 & 10 \\ \hline
+\textbf{$M_3$} & 12 & 15 & 14 & 11 & 5 \\ \hline
+\textbf{$M_4$} & 4 & 8 & 14 & 17 & 13 \\ \hline
+\textbf{$M_5$} & 13 & 9 & 8 & 12 & 17 \\ \hline
+\end{tabular}
+\end{center}
+
+\subsection{Étape 0 : Réduction du tableau $M_0$}
+
+\textbf{1. Réduction par lignes}\\
+On retranche à chaque ligne son élément minimal (respectivement : $5$, $5$, $5$, $4$ et $8$).
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\rowcolor{entete} & \textbf{$T_1$} & \textbf{$T_2$} & \textbf{$T_3$} & \textbf{$T_4$} & \textbf{$T_5$} \\ \hline
+\textbf{$M_1$} & 12 & 10 & 4 & 0 & 7 \\ \hline
+\textbf{$M_2$} & 11 & 11 & 5 & 0 & 5 \\ \hline
+\textbf{$M_3$} & 7 & 10 & 9 & 6 & 0 \\ \hline
+\textbf{$M_4$} & 0 & 4 & 10 & 13 & 9 \\ \hline
+\textbf{$M_5$} & 5 & 1 & 0 & 4 & 9 \\ \hline
+\end{tabular}
+\end{center}
+
+\textbf{2. Réduction par colonnes}\\
+La colonne $T_2$ ne contenant aucun zéro, on retranche son minimum ($1$) à tous les éléments de $T_2$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\rowcolor{entete} & \textbf{$T_1$} & \textbf{$T_2$} & \textbf{$T_3$} & \textbf{$T_4$} & \textbf{$T_5$} \\ \hline
+\textbf{$M_1$} & 12 & 9 & 4 & 0 & 7 \\ \hline
+\textbf{$M_2$} & 11 & 10 & 5 & 0 & 5 \\ \hline
+\textbf{$M_3$} & 7 & 9 & 9 & 6 & 0 \\ \hline
+\textbf{$M_4$} & 0 & 3 & 10 & 13 & 9 \\ \hline
+\textbf{$M_5$} & 5 & 0 & 0 & 4 & 9 \\ \hline
+\end{tabular}
+\end{center}
+\newpage
+\subsection{Étape 1 : Encadrer et barrer les zéros}
+
+On encadre un zéro indépendant par ligne et on barre les autres zéros situés sur la même ligne ou la même colonne. On obtient 4 zéros encadrés (inférieur à $n = 5$).
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\rowcolor{entete} & \textbf{$T_1$} & \textbf{$T_2$} & \textbf{$T_3$} & \textbf{$T_4$} & \textbf{$T_5$} \\ \hline
+\textbf{$M_1$} & 12 & 9 & 4 & \enc{0} & 7 \\ \hline
+\textbf{$M_2$} & 11 & 10 & 5 & \barzero & 5 \\ \hline
+\textbf{$M_3$} & 7 & 9 & 9 & 6 & \enc{0} \\ \hline
+\textbf{$M_4$} & \enc{0} & 3 & 10 & 13 & 9 \\ \hline
+\textbf{$M_5$} & 5 & \enc{0} & \barzero & 4 & 9 \\ \hline
+\end{tabular}
+\end{center}
+
+\subsection{Étape 2 : Marquer et barrer des lignes et des colonnes}
+
+\begin{itemize}
+\item On marque la ligne sans zéro encadré : \textbf{$M_2$} ($X_1$).
+\item On marque la colonne ayant un zéro barré sur $M_2$ : \textbf{$T_4$} ($X_2$).
+\item On marque la ligne ayant un zéro encadré sur $T_4$ : \textbf{$M_1$} ($X_3$).
+\item On barre les lignes \textbf{non marquées} ($M_3$, $M_4$, $M_5$) et les colonnes \textbf{marquées} ($T_4$).
+\end{itemize}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+\rowcolor{entete} & \textbf{$T_1$} & \textbf{$T_2$} & \textbf{$T_3$} & \textbf{$T_4$} ($X_2$) & \textbf{$T_5$} & \textbf{Marquage} \\ \hline
+\textbf{$M_1$} & 12 & 9 & 4 & \cellcolor{barre}\enc{0} & 7 & $X_3$ \\ \hline
+\textbf{$M_2$} & 11 & 10 & 5 & \cellcolor{barre}\barzero & 5 & $X_1$ \\ \hline
+\textbf{$M_3$} & \cellcolor{barre}7 & \cellcolor{barre}9 & \cellcolor{barre}9 & \cellcolor{doublebarre}6 & \cellcolor{barre}\enc{0} & \\ \hline
+\textbf{$M_4$} & \cellcolor{barre}\enc{0} & \cellcolor{barre}3 & \cellcolor{barre}10 & \cellcolor{doublebarre}13 & \cellcolor{barre}9 & \\ \hline
+\textbf{$M_5$} & \cellcolor{barre}5 & \cellcolor{barre}\enc{0} & \cellcolor{barre}\barzero & \cellcolor{doublebarre}4 & \cellcolor{barre}9 & \\ \hline
+\end{tabular}
+\end{center}
+
+\noindent \textit{Légende :} les cases en jaune sont barrées une fois ; les cases en rose ($T_4 \cap \{M_3, M_4, M_5\}$) sont barrées deux fois.
+
+\subsection{Étape 3 : Modification du tableau}
+
+Le plus petit élément du tableau partiel non barré (lignes $M_1, M_2$ et colonnes $T_1, T_2, T_3, T_5$) est $k = 4$. On retranche $4$ aux cases non barrées et on ajoute $4$ aux cases barrées deux fois :
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\rowcolor{entete} & \textbf{$T_1$} & \textbf{$T_2$} & \textbf{$T_3$} & \textbf{$T_4$} & \textbf{$T_5$} \\ \hline
+\textbf{$M_1$} & 8 & 5 & 0 & 0 & 3 \\ \hline
+\textbf{$M_2$} & 7 & 6 & 1 & 0 & 1 \\ \hline
+\textbf{$M_3$} & 7 & 9 & 9 & 10 & 0 \\ \hline
+\textbf{$M_4$} & 0 & 3 & 10 & 17 & 9 \\ \hline
+\textbf{$M_5$} & 5 & 0 & 0 & 8 & 9 \\ \hline
+\end{tabular}
+\end{center}
+
+\subsection{Retour à l'Étape 1 : Encadrer et barrer les zéros}
+
+On répète le marquage des zéros indépendants sur le nouveau tableau. Cette fois, on obtient \textbf{5 zéros encadrés} ($n = 5$), ce qui donne la solution optimale :
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\rowcolor{entete} & \textbf{$T_1$} & \textbf{$T_2$} & \textbf{$T_3$} & \textbf{$T_4$} & \textbf{$T_5$} \\ \hline
+\textbf{$M_1$} & 8 & 5 & \enc{0} & \barzero & 3 \\ \hline
+\textbf{$M_2$} & 7 & 6 & 1 & \enc{0} & 1 \\ \hline
+\textbf{$M_3$} & 7 & 9 & 9 & 10 & \enc{0} \\ \hline
+\textbf{$M_4$} & \enc{0} & 3 & 10 & 17 & 9 \\ \hline
+\textbf{$M_5$} & 5 & \enc{0} & \barzero & 8 & 9 \\ \hline
+\end{tabular}
+\end{center}
+
+\subsection{Affectation optimale et coût minimal}
+
+En reportant les positions des zéros encadrés dans le tableau initial des coûts $M_0$ :
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{ll}
+\toprule
+\textbf{Affectation} & \textbf{Coût initial} \\
+\midrule
+$(M_1, T_3)$ & $9$ \\
+$(M_2, T_4)$ & $5$ \\
+$(M_3, T_5)$ & $5$ \\
+$(M_4, T_1)$ & $4$ \\
+$(M_5, T_2)$ & $9$ \\
+\midrule
+\textbf{Valeur optimale totale} & $\mathbf{9 + 5 + 5 + 4 + 9 = 32}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+    %↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Traitement des cas particuliers↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
     \section{Traitement des cas particuliers}
         La méthode hongroise classique est initialement présentée pour des problèmes d'affectation carrés et de minimisation. Cependant, plusieurs adaptations permettent de traiter des situations plus générales.
         \subsection{Matrice rectangulaire (lignes ou colonnes fictives)}
@@ -797,7 +966,7 @@ M. Dr. MBARKI Abderrahim.\\
             Après cette transformation, on obtient une matrice carrée à laquelle on peut appliquer la méthode hongroise.
 
             Il faut toutefois préciser que le choix des coûts fictifs dépend du contexte du problème. Si une tâche non réalisée entraîne une pénalité, ou si un agent non affecté représente un coût, cette valeur doit être intégrée dans la matrice fictive.
-        \subsection{Problème de maximisation(transformation en minimisation)}
+        \subsection{Problème de maximisation (transformation en minimisation)}
             La méthode hongroise classique est formulée pour résoudre un problème de minimisation.
 
             Cependant, certains problèmes consistent à maximiser un gain, un bénéfice ou un rendement total.
@@ -849,7 +1018,7 @@ M. Dr. MBARKI Abderrahim.\\
             Attention : l'utilisation d'un coût très grand constitue une approximation numérique de l'interdiction. Il faut choisir cette valeur avec précaution pour éviter les problèmes de débordement ou de précision numérique.
 
             Il est également nécessaire de vérifier qu'une affectation complète respectant toutes les restrictions existe. Si aucune affectation réalisable n'existe, l'algorithme doit signaler l'absence de solution admissible plutôt que retourner une affectation interdite.
-        \subsection{Affectations optimales multiples }
+        \subsection{Affectations optimales multiples}
             Il est possible qu'un même problème d'affectation possède plusieurs solutions optimales.
 
             Cela se produit lorsque différentes combinaisons d'affectations conduisent exactement au même coût total minimal.
@@ -870,10 +1039,13 @@ M. Dr. MBARKI Abderrahim.\\
             Pour identifier plusieurs solutions, il faut poursuivre la recherche en explorant les différentes possibilités de sélection des zéros indépendants dans la matrice réduite, tout en vérifiant que le coût total obtenu reste égal à la valeur optimale.
 
             Il est donc important de distinguer deux notions :
-            - Solution optimale : une affectation dont le coût total est minimal.
-            - Solutions optimales multiples : plusieurs affectations distinctes ayant exactement le même coût total minimal.
+            \begin{itemize}
+                \item \textbf{Solution optimale :} une affectation dont le coût total est minimal.
+                \item \textbf{Solutions optimales multiples :} plusieurs affectations distinctes ayant exactement le même coût total minimal.
+            \end{itemize}
+
             Cette situation montre que l'optimalité d'une solution ne signifie pas nécessairement son unicité.
-            %↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Objectifs du projet↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
+    %↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Traitement des cas particuliers↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
 
 
 \chapter{Conception du logiciel}
