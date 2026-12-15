@@ -112,11 +112,19 @@
 \begin{center}
 % Le logo est facultatif à la compilation : si le fichier est absent,
 % un cadre de remplacement est affiché au lieu de bloquer la compilation.
-\IfFileExists{images/logo-ensao.png}{%
+
+\IfFileExists{images/logo-ensao.png}{
+
   \includegraphics[width=5cm]{images/logo-ensao.png}\\ %logo_ensa_oujda
-}{%
+
+}{
+
   \fbox{\parbox[c][2.5cm][c]{5cm}{\centering\textit{Logo ENSAO}}}\\
+
 }
+
+
+
 \vspace{1cm}
 {\Large \textbf{ÉCOLE NATIONALE DES SCIENCES}}\\
 \vspace{0.2cm}
@@ -213,44 +221,107 @@ M. Dr. MBARKI Abderrahim.\\
 \chapter{La méthode hongroise : principe et fondements}
     %↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓ Historique↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
     \section{Historique}
-        La méthode hongroise est une méthode fondamentale de la recherche opérationnelle, destinée à résoudre efficacement le problème d'affectation. Son développement repose sur plusieurs contributions mathématiques successives, notamment celles de Dénes Kőnig, Jenő Egerváry, Harold W. Kuhn et James Munkres.
-        \subsection{Travaux de König et Egerváry}
-            Les fondements mathématiques de la méthode hongroise trouvent leur origine dans les travaux de deux mathématiciens hongrois : Dénes Kőnig et Jenő Egerváry.\\
+        La méthode hongroise est le résultat de plusieurs contributions successives en théorie des graphes et en optimisation combinatoire. Les travaux de \textbf{Dénes Kőnig} et de \textbf{Jen\H{o} Egervàry} en constituent les bases mathématiques ; \textbf{Harold W. Kuhn} les réunit ensuite pour construire une méthode de résolution du problème d'affectation.
 
-            En 1931, Dénes Kőnig établit un résultat fondamental de la théorie des graphes, connu sous le nom de théorème de Kőnig. Celui-ci affirme que, dans un graphe biparti, la taille maximale d'un couplage est égale à la taille minimale d'une couverture par sommets.\\
 
-            Un couplage est un ensemble d'arêtes ne partageant aucun sommet, tandis qu'une couverture par sommets est un ensemble de sommets contenant au moins une extrémité de chaque arête.\\
+\begin{table}[ht]
+    \centering
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        \textbf{1916 -- Kőnig} &
+        \textbf{1931 -- Egerváry} &
+        \textbf{1953--1955 -- Kuhn} &
+        \textbf{1957 -- Munkres} \\
+        \hline
+        Graphes bipartis &
+        Cas pondéré &
+        Construction et publication &
+        Variante et extension \\
+        \hline
+    \end{tabular}
+    \caption{Repères chronologiques}
+    \label{tab:reperes-chronologiques}
+\end{table}
 
-            En 1931, Jenő Egerváry généralise cette idée en établissant un résultat relatif aux problèmes d'affectation pondérés. Ce résultat permet de relier la recherche d'une affectation optimale à celle de certaines structures associées aux coûts.\\
 
-            Ces contributions constituent les bases théoriques sur lesquelles sera construite la méthode hongroise.
-        \newpage
-        \subsection{Contribution de Kuhn (1955)}
-            En 1955, le mathématicien américain Harold W. Kuhn publie un article intitulé \textit{The Hungarian Method for the Assignment Problem}, dans lequel il présente une méthode algorithmique permettant de résoudre le problème d'affectation.\\
+        \subsection{Travaux fondateurs de König et Egerváry}
+		\textbf{A. Dénes Kőnig (1884–1944) : les fondements en théorie des graphes}\\
+		Mathématicien hongrois, Kőnig est l’un des pionniers de la théorie des graphes. Ses recherches portent notamment sur les graphes bipartis, les couplages et les structures combinatoires.\\
+		\textbf{Contributions principales :}
+		\begin{itemize}
+			\item \textbf{1911 : }premiers travaux consacrés à la théorie des graphes;
+			\item \textbf{1916 : }publication d’un résultat fondamental devenu le \textbf{théorème de Kőnig};
+			\item \textbf{1936 : }publication de son ouvrage de référence sur les graphes finis et infinis.
+		\end{itemize}
+		\textbf{Lien avec la méthode hongroise :} dans un graphe biparti, le nombre maximal d’arêtes d’un couplage est égal au nombre minimal de sommets nécessaires pour couvrir toutes les arêtes. Dans la représentation matricielle, les deux ensembles de sommets correspondent aux lignes et aux colonnes; les positions des zéros représentent les associations possibles. La recherche de zéros indépendants et leur couverture par des lignes ou des colonnes traduisent ainsi cette propriété dans le problème d’affectation.
+\newpage
+		\textbf{B. Jenő Egerváry (1891–1958) : le passage au cas pondéré}\\
+			Mathématicien hongrois, docteur en 1914 à l’Université de Budapest. Ses travaux concernent notamment l’algèbre, l’analyse et les propriétés combinatoires des matrices.\\
+		\textbf{Contribution principale– 1931 :}
+		\begin{itemize}
+			\item publication d’un article sur les propriétés combinatoires des matrices;
+			\item  extension des idées de Kőnig aux problèmes pondérés, où chaque association possède un coût ou un gain;
+			\item mise en évidence de relations combinatoires et de dualité qui permettent d’aborder le problème d’affectation avec des valeurs numériques.
+		\end{itemize}
+Son apport est essentiel : le problème ne consiste plus seulement à savoir si une association est possible, mais à
+choisir les associations qui optimisent un ensemble de coûts ou de gains. Il rapproche ainsi les résultats de la
+théorie des graphes des besoins concrets du problème d’affectation.\\
+\textbf{à retenir :}\\
+Kőnig fournit un résultat fondamental sur les graphes bipartis; Egerváry l’étend au cas pondéré.
+Leurs contributions complémentaires forment le socle théorique de la méthode hongroise.
 
-            Il donne à cette méthode le nom de « méthode hongroise » en hommage aux travaux de Kőnig et Egerváry, dont les résultats mathématiques constituent ses fondements.\\
+            
+        \subsection{Contribution de Harold W. Kuhn (1953-1955)}
+		Harold William Kuhn (1925–2014) est un mathématicien américain spécialisé en programmation mathématique, optimisation et théorie des jeux. Après des études au California Institute of Technology, il obtient son doctorat à l’Université de Princeton en 1950.\\
+\textbf{Comment Kuhn a-t-il construit la méthode?}
+\begin{enumerate}
+\item \textbf{Découverte (1953) : }en consultant l’ouvrage de Kőnig publié en 1936, Kuhn trouve une référence aux travaux d’Egerváry. Ce renvoi lui permet d’identifier le résultat qui manquait pour traiter le cas pondéré.
+\item \textbf{Traduction : }l’article d’Egerváry étant rédigé en hongrois, Kuhn le traduit lui-même à l’aide d’un dictionnaire; selon son récit, cette tâche lui demande environ deux semaines.
+\item \textbf{Construction : }il combine le résultat de Kőnig sur les graphes bipartis avec les résultats pondérés d’Egerváry pour obtenir une procédure systématique de résolution du problème d’affectation.
+\end{enumerate}
 
-            L'idée principale consiste à transformer progressivement la matrice des coûts en une matrice contenant suffisamment de zéros pour permettre la construction d'une affectation optimale.\\
+Le nom de méthode hongroise est choisi par Kuhn en hommage à Kőnig et Egerváry, les deux mathématiciens dont les travaux l’ont inspiré.\\
 
-            Cette transformation repose notamment sur deux opérations :
-                \begin{itemize}
-                    \item Soustraire le minimum de chaque ligne à tous les éléments de cette ligne.
-                    \item Soustraire ensuite le minimum de chaque colonne à tous les éléments de cette colonne.
-                \end{itemize}
+\textbf{Publication en 1955 :}  Kuhn présente officiellement sa méthode dans un article intitulé \textit{The Hungarian Method for the Assignment Problem}. Cette publication marque une étape décisive : les résultats théoriques antérieurs deviennent une méthode algorithmique applicable aux problèmes d’affectation.
+\newpage
+            
+        \subsection{Apports de Munkres (1957) et développements ultérieures}
+\textbf{A. La contribution de James Munkers}\\
+En \textbf{1957}, James Munkres reprend la méthode de Kuhn et en propose une variante plus précisément organisée. Son article apporte une contribution importante à la fois algorithmique et théorique :
+\begin{itemize}
+\item \textbf{Une procédure plus explicite : }Munkres décrit de façon systématique la sélection des zéros indépendants, leur  couverture et les modifications successives de la matrice. Cette organisation rend les différentes opérations plus faciles à suivre et à appliquer.
+\item \textbf{Une preuve de correction : }il accompagne l’algorithme d’une justification qui établit que la procédure conduit bien à une affectation optimale, et pas seulement à une affectation réalisable.
+\item \textbf{Une extension au transport :} il présente également un algorithme pour le problème de transport. Contrairement au problème d’affectation, où chaque agent reçoit une tâche et chaque tâche un agent, le problème de transport autorise l’envoi de quantités entre plusieurs sources et destinations, en respectant des offres et des demandes.
+\end{itemize}
 
-            Ces opérations permettent de créer des zéros sans modifier la structure des solutions optimales du problème.\\
+Cette contribution élargit donc la portée des travaux de Kuhn : elle précise la mise en œuvre de la méthode d’affectation et montre que des idées proches peuvent traiter une famille plus générale de problèmesd’optimisation.\\
 
-            Kuhn propose ainsi une procédure systématique permettant de déterminer une affectation optimale à partir d'une matrice de coûts.
-        \subsection{Apports de Munkres (1957) et variantes ultérieures}
-                En 1957, James Munkres publie un article intitulé \textit{Algorithms for the Assignment and Transportation Problems}. Il étudie les algorithmes de résolution des problèmes d'affectation et de transport, notamment la méthode proposée par Kuhn.\\
+\textbf{Précision sur la complexité : }les méthodes de Kuhn et de Munkres sont de l’ordre de $O(n^4)$. Munkres établit une borne explicite sur le nombre d’opérations de sa procédure, donnée par :
+\[
+\frac{11n^3+12n^2+31n}{6}.
+\]
+Cependant, certaines opérations comptabilisées consistent à parcourir une ligne ou une colonne entière. Leur coût dépend donc de la taille de la matrice, ce qui conduit à une complexité temporelle globale en $O(n^4)$.\\
 
-                Son travail contribue à formaliser davantage la méthode et à établir sa complexité algorithmique polynomiale.\\
+\textbf{B. Les améliorations vers $O(n^3)$}
 
-                La méthode hongroise est alors reconnue comme un algorithme efficace pour résoudre les problèmes d'affectation, avec une complexité de l'ordre de \(O(n^3)\) dans ses versions classiques optimisées.\\
+Les chercheurs cherchent ensuite à diminuer le temps de calcul pour les matrices de grande taille. Les principales étapes de cette évolution sont :
+\begin{itemize}
+  \item \textbf{1969 -- Dinitz et Kronrod :} ils proposent le premier algorithme connu en $O(n^3)$ pour le problème d'affectation. Cette contribution reste peu remarquée pendant plusieurs années.
+  \item \textbf{1971 -- Tomizawa et 1972 -- Edmonds et Karp :} ils développent à leur tour des méthodes en $O(n^3)$, en s'appuyant notamment sur des calculs de plus courts chemins à partir des coûts réduits.
+  \item \textbf{1976 -- Lawler :} il propose une implémentation de la méthode hongroise dont la complexité est également en $O(n^3)$.
+\end{itemize}
 
-                Par la suite, plusieurs variantes et améliorations ont été proposées afin de faciliter son implémentation informatique et d'étendre son utilisation à différentes configurations : matrices rectangulaires, problèmes de maximisation et contraintes d'affectation.
+Le passage de $O(n^4)$ à $O(n^3)$ représente une amélioration importante : lorsque la dimension $n$ augmente, le temps de calcul croît moins rapidement. Ces développements rendent ainsi la méthode plus adaptée aux problèmes d'affectation de grande taille.\\
+\newpage
+\textbf{Un précédent indépendant : Jacobi}\\
+
+Entre 1836 et 1845, le mathématicien Carl Gustav Jacob Jacobi (1804--1851) avait décrit, dans ses recherches sur les systèmes d'équations différentielles, une procédure présentant une structure proche de la méthode hongroise. Ce rapprochement a été mis en évidence en 2005 par François Ollivier. Il s'agit d'une découverte indépendante, et non d'une influence sur les travaux de Kuhn.\\
+
+\textbf{Bilan historique :} Kőnig établit les bases combinatoires, Egerváry les étend aux matrices pondérées, Kuhn construit et publie la méthode en 1955, puis Munkres en précise l'algorithme et l'étend au problème de transport. Les travaux ultérieurs améliorent enfin ses performances, notamment jusqu'à une complexité en $O(n^3)$. Ces contributions conduisent aux fondements mathématiques présentés dans la section suivante.
+
+                
     %↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑ Historique↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
-    \newpage
+
     %↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Fondements théoriques↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
     \section{Fondements théoriques}
         Pour comprendre le fonctionnement de la méthode hongroise, il est nécessaire d'étudier les propriétés mathématiques qui garantissent qu'une transformation de la matrice des coûts ne modifie pas la valeur de la solution optimale.
@@ -285,7 +356,7 @@ M. Dr. MBARKI Abderrahim.\\
             Par conséquent, les opérations de réduction des lignes et des colonnes conservent les solutions optimales du problème initial.
 
             Cette propriété constitue le principe mathématique fondamental des transformations effectuées par l'algorithme hongrois.
-            \newpage
+            
             \subsection{Matrice réduite et zéros indépendants}
                 Une matrice réduite est une matrice obtenue après avoir soustrait le minimum de chaque ligne, puis le minimum de chaque colonne.
 
