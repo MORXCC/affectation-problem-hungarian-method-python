@@ -120,17 +120,16 @@ columns=fullflexible,
 % Le logo est facultatif à la compilation : si le fichier est absent,
 % un cadre de remplacement est affiché au lieu de bloquer la compilation.
 
-\IfFileExists{images/logo-ensao.png}{
 
-  \includegraphics[width=6cm]{images/logo-ensao.png}\\ %logo_ensa_oujda
+\IfFileExists{images/logo-ensao-ump.png}{
+
+  \includegraphics[width=12cm]{images/logo-ensao-ump.png}\\ %logo_ensa_ump
 
 }{
 
-  \fbox{\parbox[c][2.5cm][c]{5cm}{\centering\textit{Logo ENSAO}}}\\
+  \fbox{\parbox[c][6.5cm][c]{12cm}{\centering\textit{Logo ENSAO}}}\\
 
 }
-
-
 
 \vspace{1cm}
 {\Large \textbf{ÉCOLE NATIONALE DES SCIENCES}}\\
@@ -243,9 +242,10 @@ improvements.\\
 \textbf{Keywords :} Hungarian algorithm, Assignment problem, Combinatorial optimization, Linear programming, Operations research, Cost matrix, Optimal assignment.
 
 
-\chapter{Introduction générale}
+\chapter*{Introduction générale}
+\addcontentsline{toc}{chapter}{Introduction générale}
     %↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Contexte du projet↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
-    \section{Contexte du projet}
+    \section*{Contexte du projet}
         Dans de nombreux domaines, tels que la logistique, la gestion des ressources humaines, la production industrielle et la planification, il est nécessaire d'attribuer un ensemble de tâches à un ensemble d'agents tout en respectant certaines contraintes et en optimisant un critère donné. Ces situations constituent des problèmes d'affectation, dont l'objectif est généralement de minimiser le coût total ou, dans certains cas, de maximiser un bénéfice.\\
 
         Le problème d'affectation représente ainsi une application fondamentale de la recherche opérationnelle et de l'optimisation combinatoire. Parmi les méthodes permettant de le résoudre, l'algorithme hongrois occupe une place importante en raison de sa capacité à déterminer une solution optimale de manière systématique.\\
@@ -255,7 +255,7 @@ improvements.\\
   
 
     %↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Problématique↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
-    \section{Problématique}
+    \section*{Problématique}
         Comment déterminer une affectation optimale entre un ensemble d'agents et un ensemble de tâches, de manière à minimiser le coût total tout en garantissant que chaque agent soit affecté à une seule tâche et que chaque tâche soit attribuée à un seul agent ?\\
 
         Plus précisément, comment traduire ce problème sous forme mathématique, puis concevoir et implémenter un algorithme capable de trouver systématiquement une solution optimale ?\\
@@ -264,7 +264,7 @@ improvements.\\
     %↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Problématique↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
 \newpage
     %↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Objectifs du projet↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
-    \section{Objectifs du projet}
+    \section*{Objectifs du projet}
         Ce projet a pour objectif principal d'étudier et de mettre en œuvre l'algorithme hongrois afin de résoudre des problèmes d'affectation de manière optimale.\\
 
         Pour atteindre cet objectif, plusieurs axes de travail sont envisagés :
