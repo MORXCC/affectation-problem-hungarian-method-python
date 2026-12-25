@@ -601,7 +601,7 @@ def dessiner_matrice_canvas(
 
 
 class ApplicationMethodeHongroise:
-    TAILLE_MAX = 101
+    TAILLE_MAX = 50
 
     def __init__(self, racine):
         self.racine = racine
