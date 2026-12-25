@@ -2,6 +2,10 @@
 
 %↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Packages↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
 % Encodage / polices (compatible pdfLaTeX, XeLaTeX et LuaLaTeX)
+
+\setlength{\parindent}{0pt}
+
+\usepackage{comment}
 \usepackage{iftex}
 \ifPDFTeX
   \usepackage[utf8]{inputenc}
@@ -33,6 +37,7 @@
 \usepackage{csquotes}
 
 % Couleurs (une seule fois, avec l'option table pour \rowcolor / \cellcolor)
+\usepackage{xcolor}
 \usepackage[table]{xcolor}
 \usepackage[normalem]{ulem}
 
@@ -63,7 +68,7 @@
 %↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Réglages↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
 \lstdefinestyle{clean}{
   language=Python,
-  basicstyle=\ttfamily\small,
+  basicstyle=\ttfamily\footnotesize,
   keywordstyle=\color{blue!70!black}\bfseries,
   commentstyle=\color{green!40!black}\itshape,
   stringstyle=\color{red!60!black},
@@ -73,6 +78,8 @@
   xleftmargin=1.5em, framexleftmargin=1.5em,
   breaklines=true, tabsize=4, showstringspaces=false,
   captionpos=b,
+breakatwhitespace=false,
+columns=fullflexible,
   literate={é}{{\'e}}1 {è}{{\`e}}1 {ê}{{\^e}}1 {à}{{\`a}}1 {ç}{{\c c}}1 {É}{{\'E}}1
 }
 \lstset{style=clean}
@@ -82,8 +89,8 @@
     a4paper,
     top=2cm,
     bottom=2.5cm,
-    left=2.5cm,
-    right=2.5cm
+    left=2cm,
+    right=2cm
 }
 \hypersetup{
     colorlinks=true,
@@ -115,7 +122,7 @@
 
 \IfFileExists{images/logo-ensao.png}{
 
-  \includegraphics[width=5cm]{images/logo-ensao.png}\\ %logo_ensa_oujda
+  \includegraphics[width=6cm]{images/logo-ensao.png}\\ %logo_ensa_oujda
 
 }{
 
@@ -132,9 +139,9 @@
 \vspace{2cm}
 {\Large \textbf{RAPPORT DE PROJET :}}\\
 \vspace{0.5cm}
-{\Huge \textbf{Implémentation de la méthode hongroise en Python.}}\\
+{\Huge \textbf{Implémentation de la méthode Hongroise en Python.}}\\
 \vspace{0.5cm}
-{\large Conception et implémentation de l'algorithme de König pour la résolution optimale des problèmes d'affectation.}\\
+{\large Conception et implémentation de la méthode hongroise pour la résolution optimale des problèmes d'affectation.}\\
 \vspace{2cm}
 \begin{minipage}{0.45\textwidth}
 \begin{flushleft}
@@ -161,7 +168,7 @@ M. Dr. MBARKI Abderrahim.\\
 \end{minipage}
 \vfill
 {\Large \textbf{Filière :} IDSCC.}\\
-{\Large \textbf{Année :} 3/5.}\\
+{\Large \textbf{Année :} 3ème/5.}\\
 {\Large \textbf{Année universitaire :} 2026--2027.}
 \end{center}
 \end{titlepage}
@@ -174,16 +181,69 @@ M. Dr. MBARKI Abderrahim.\\
 %↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Table_de_matière↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
 
 \newpage
+
+\chapter*{Résumé}
+\addcontentsline{toc}{chapter}{Résumé}
+Le problème d'affectation consiste à attribuer un ensemble d'agents à un ensemble
+de tâches, de façon que chaque agent effectue une seule tâche et que chaque tâche
+soit réalisée par un seul agent, tout en minimisant un coût total ou en maximisant
+un gain total. Il intervient dans de nombreux domaines, notamment la logistique, la
+gestion des ressources humaines et la planification de la production.\\
+
+Ce projet porte sur l'étude et l'implémentation de la méthode hongroise, qui
+résout ce problème de manière exacte. Le rapport présente d'abord son historique
+(Kőnig, Egerváry, Kuhn, Munkres) et ses fondements théoriques : invariance de la
+solution optimale par réduction des lignes et des colonnes, zéros indépendants et
+interprétation par la dualité en programmation linéaire. Il détaille ensuite
+l'algorithme, illustré par un exemple complet de taille $5 \times 5$, ainsi que le
+traitement des matrices rectangulaires, des problèmes de maximisation, des
+affectations interdites et des solutions optimales multiples.\\
+
+La partie pratique décrit la conception et l'implémentation d'un logiciel en
+Python, sans bibliothèque externe, qui traite les problèmes de minimisation et de
+maximisation sur des matrices carrées ou rectangulaires, avec validation des
+saisies et distinction des affectations fictives. Le logiciel a été validé sur
+plusieurs tests fonctionnels dont les résultats concordent avec les solutions
+théoriques, et ses temps d'exécution ont été mesurés pour des matrices de
+dimension allant jusqu'à $n = 50$. Enfin, le rapport discute les limites de
+l'implémentation actuelle (coûts entiers, une seule solution retournée,
+recalcul du couplage à chaque itération) et propose des perspectives d'amélioration.\\
+
+\textbf{Classification AMS du sujet :}90B80; 90C27; 90-04; 90C05\\
+\textbf{Mots clés :}  Algorithme hongrois, Problème d'affectation,
+Optimisation combinatoire, Programmation linéaire, Recherche opérationnelle,
+Matrice des coûts, Affectation optimale.
+\chapter*{Abstract}
+The assignment problem consists in matching a set of agents with a set of tasks
+so that each agent performs exactly one task and each task is carried out by
+exactly one agent, while minimizing a total cost or maximizing a total profit.
+It arises in many fields, including logistics, human resource management and
+production planning.\\
+
+This project studies and implements the Hungarian method, an exact algorithm for
+solving this problem. The report first presents its history (Kőnig, Egerváry,
+Kuhn, Munkres) and its theoretical foundations: invariance of the optimal
+solution under row and column reductions, independent zeros, and the
+interpretation through linear programming duality. It then describes the
+algorithm, illustrated by a complete $5 \times 5$ worked example, together with
+the handling of rectangular matrices, maximization problems, forbidden
+assignments and multiple optimal solutions.\\
+
+The practical part describes the design and implementation of a Python program,
+using no external library, that handles minimization and maximization problems
+on square or rectangular matrices, with input validation and a clear separation
+of dummy assignments. The program was validated on several functional tests whose
+results agree with the expected theoretical solutions, and its running times were
+measured for matrices of size up to $n = 50$. Finally, the report discusses the
+limitations of the current implementation (integer costs only, a single optimal
+solution returned, matching recomputed at each iteration) and suggests possible
+improvements.\\
+
+\textbf{AMS Subject Classification: }90B80; 90C27; 90-04; 90C05\\
+\textbf{Keywords :} Hungarian algorithm, Assignment problem, Combinatorial optimization, Linear programming, Operations research, Cost matrix, Optimal assignment.
+
+
 \chapter{Introduction générale}
-    %↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Résumé↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
-    \section{Résumé}
-        Ce projet porte sur l'implémentation de l'algorithme hongrois, une méthode mathématique permettant de résoudre de manière optimale les problèmes d'affectation.\\
-
-        \textbf{Classification AMS du sujet : }90B80 ; 90C27 ; 90-04 ; 90C05\\
-
-        \textbf{Mots clés : }Algorithme hongrois, Problème d'affectation, Optimisation combinatoire, Programmation linéaire, Recherche opérationnelle, Matrice des coûts, Affectation optimale.
-    %↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Résumé↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
-
     %↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Contexte du projet↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
     \section{Contexte du projet}
         Dans de nombreux domaines, tels que la logistique, la gestion des ressources humaines, la production industrielle et la planification, il est nécessaire d'attribuer un ensemble de tâches à un ensemble d'agents tout en respectant certaines contraintes et en optimisant un critère donné. Ces situations constituent des problèmes d'affectation, dont l'objectif est généralement de minimiser le coût total ou, dans certains cas, de maximiser un bénéfice.\\
@@ -192,7 +252,8 @@ M. Dr. MBARKI Abderrahim.\\
 
         C'est dans ce cadre que s'inscrit le présent projet, proposé par notre professeur dans le cadre d'un travail de groupe. Il consiste à étudier, comprendre et implémenter l'algorithme hongrois, en mettant en évidence ses fondements mathématiques, son déroulement algorithmique ainsi que son intérêt dans la résolution des problèmes d'affectation.
     %↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Contexte du projet↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
-    \newpage
+  
+
     %↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Problématique↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
     \section{Problématique}
         Comment déterminer une affectation optimale entre un ensemble d'agents et un ensemble de tâches, de manière à minimiser le coût total tout en garantissant que chaque agent soit affecté à une seule tâche et que chaque tâche soit attribuée à un seul agent ?\\
@@ -201,7 +262,7 @@ M. Dr. MBARKI Abderrahim.\\
 
         Cette problématique conduit à s'intéresser aux principes mathématiques de l'algorithme hongrois, à ses différentes étapes de fonctionnement et aux conditions garantissant l'optimalité de la solution obtenue.
     %↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Problématique↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
-
+\newpage
     %↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Objectifs du projet↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
     \section{Objectifs du projet}
         Ce projet a pour objectif principal d'étudier et de mettre en œuvre l'algorithme hongrois afin de résoudre des problèmes d'affectation de manière optimale.\\
@@ -217,7 +278,7 @@ M. Dr. MBARKI Abderrahim.\\
         À travers ce travail, nous cherchons non seulement à maîtriser le fonctionnement de l'algorithme hongrois, mais également à établir un lien entre les notions théoriques étudiées en optimisation et leur mise en pratique informatique.
     %↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Objectifs du projet↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
 
-
+%↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Chapter 2 : Méthode hongroise : principe et fondements↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
 \chapter{La méthode hongroise : principe et fondements}
     %↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓ Historique↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
     \section{Historique}
@@ -244,7 +305,7 @@ M. Dr. MBARKI Abderrahim.\\
 \end{table}
 
 
-        \subsection{Travaux fondateurs de König et Egerváry}
+        \subsection{Travaux fondateurs de Kőnig et Egerváry}
 		\textbf{A. Dénes Kőnig (1884–1944) : les fondements en théorie des graphes}\\
 		Mathématicien hongrois, Kőnig est l’un des pionniers de la théorie des graphes. Ses recherches portent notamment sur les graphes bipartis, les couplages et les structures combinatoires.\\
 		\textbf{Contributions principales :}
@@ -285,8 +346,8 @@ Le nom de méthode hongroise est choisi par Kuhn en hommage à Kőnig et Egervá
 \textbf{Publication en 1955 :}  Kuhn présente officiellement sa méthode dans un article intitulé \textit{The Hungarian Method for the Assignment Problem}. Cette publication marque une étape décisive : les résultats théoriques antérieurs deviennent une méthode algorithmique applicable aux problèmes d’affectation.
 \newpage
             
-        \subsection{Apports de Munkres (1957) et développements ultérieures}
-\textbf{A. La contribution de James Munkers}\\
+        \subsection{Apports de Munkres (1957) et développements ultérieurs}
+\textbf{A. La contribution de James Munkres}\\
 En \textbf{1957}, James Munkres reprend la méthode de Kuhn et en propose une variante plus précisément organisée. Son article apporte une contribution importante à la fois algorithmique et théorique :
 \begin{itemize}
 \item \textbf{Une procédure plus explicite : }Munkres décrit de façon systématique la sélection des zéros indépendants, leur  couverture et les modifications successives de la matrice. Cette organisation rend les différentes opérations plus faciles à suivre et à appliquer.
@@ -520,7 +581,7 @@ Entre 1836 et 1845, le mathématicien Carl Gustav Jacob Jacobi (1804--1851) avai
     \section{Description de l'algorithme}
         \subsection{Définition et objectif}
 
-            L'algorithme de König, également appelé \textbf{méthode hongroise}, est une méthode d'optimisation combinatoire qui permet de résoudre les problèmes d'affectation.
+            L'algorithme de Kőnig, également appelé \textbf{méthode hongroise}, est une méthode d'optimisation combinatoire qui permet de résoudre les problèmes d'affectation.
 
             Son objectif est de trouver une affectation optimale entre plusieurs agents et plusieurs tâches.
 
@@ -575,7 +636,7 @@ Entre 1836 et 1845, le mathématicien Carl Gustav Jacob Jacobi (1804--1851) avai
 
             L'objectif est d'obtenir au moins un zéro dans chaque colonne.\\
 
-            \textbf{Étape 3 : Couverture minimale des zéros (théorème de König)}
+            \textbf{Étape 3 : Couverture minimale des zéros (théorème de Kőnig)}
 
             On cherche à couvrir tous les zéros de la matrice en utilisant le nombre minimal de droites horizontales et verticales.
 
@@ -668,7 +729,7 @@ Entre 1836 et 1845, le mathématicien Carl Gustav Jacob Jacobi (1804--1851) avai
             Après avoir déterminé l'affectation optimale, on revient à la matrice initiale de gains.
 
             On calcule la somme des gains correspondant aux affectations retenues. On obtient ainsi le gain maximal.
-	
+	\newpage
         \subsection{Pseudo-code de l'algorithme}
             Le pseudo-code suivant présente les principales opérations de la méthode hongroise dans sa version classique fondée sur les réductions et la couverture des zéros.
 
@@ -1011,6 +1072,8 @@ $(M_5, T_2)$ & $9$ \\
         \subsection{Matrice rectangulaire (lignes ou colonnes fictives)}
             Dans un problème réel, le nombre d'agents n'est pas nécessairement égal au nombre de tâches.
 
+	On considère une matrice des coûts de \(m\) lignes (agents) et \(n\) colonnes (tâches).
+
             On peut donc rencontrer deux situations :
             \begin{itemize}
             \item Plus d'agents que de tâches : la matrice comporte davantage de lignes que de colonnes.
@@ -1024,13 +1087,15 @@ $(M_5, T_2)$ & $9$ \\
 
             Si \(m>n\), la matrice comporte \(m\) lignes et \(n\) colonnes. On ajoute \(m-n\) colonnes fictives.
 
+	Ces colonnes représentent des tâches fictives : un agent affecté à l'une d'elles n'effectue aucune tâche réelle.
+
             Les coûts associés aux affectations fictives sont généralement égaux à zéro lorsque les agents non affectés ne génèrent aucun coût.
 
             \textbf{Cas 2 :} nombre de tâches supérieur au nombre d'agents.
 
             Si \(n>m\), on ajoute \(n-m\) lignes fictives.
 
-            Ces lignes représentent les tâches qui ne seront pas attribuées à un agent réel.
+            Ces lignes représentent des agents fictifs : une tâche affectée à l'un d'eux n'est réalisée par aucun agent réel.
 
             Leur coût est généralement fixé à zéro lorsque les tâches non réalisées ne génèrent aucune pénalité.
 
@@ -1120,10 +1185,662 @@ $(M_5, T_2)$ & $9$ \\
 
 
 \chapter{Conception du logiciel}
+	\section{Analyse des besoins}
+		Le développement de notre logiciel repose sur la nécessité de disposer d'un outil informatique capable de résoudre automatiquement les problèmes d'affectation à l'aide de la méthode hongroise.
+
+Le logiciel doit permettre à l'utilisateur de fournir une matrice de coûts représentant les différentes possibilités d'affectation entre un ensemble d'agents et un ensemble de tâches. À partir de ces données, il doit déterminer une affectation optimale tout en respectant les contraintes du problème.
+
+La conception du logiciel vise ainsi à traduire les différentes étapes mathématiques étudiées dans le chapitre précédent en opérations informatiques structurées et exécutables.
+
+Le programme a été conçu pour prendre en charge les problèmes de minimisation et de maximisation, ainsi que les matrices carrées et rectangulaires.
+
+	\section{Spécifications fonctionnelles}
+		Le logiciel doit satisfaire les besoins fonctionnels suivants :
+
+\textbf{A. Saisie des données}
+
+L'utilisateur doit pouvoir :
+\begin{itemize}
+\item Indiquer le nombre d'agents.
+\item Indiquer le nombre de tâches.
+\item Saisir les coûts correspondant à chaque couple agent-tâche.
+\item Choisir entre un problème de minimisation et un problème de maximisation.
+\end{itemize}
+\textbf{B. Validation des entrées}
+
+Le programme doit vérifier que les dimensions saisies sont des entiers et que les coûts correspondent à des valeurs entières.
+
+En cas de saisie incorrecte, un message d'erreur est affiché et le programme demande une nouvelle valeur.
+
+\textbf{C. Préparation de la matrice}
+
+Lorsque le problème concerne la maximisation, la matrice initiale doit être transformée en une matrice équivalente de minimisation.
+
+Lorsque la matrice est rectangulaire, des lignes ou des colonnes fictives doivent être ajoutées afin de la rendre carrée.
+\newpage
+\textbf{D. Résolution}
+
+Le logiciel applique les différentes étapes de la méthode hongroise jusqu'à l'obtention d'une affectation complète.
+
+\textbf{E. Affichage des résultats}
+
+Le programme doit afficher :
+\begin{itemize}
+\item L'affectation optimale obtenue.
+\item Les agents et les tâches concernés.
+\item Les coûts ou gains correspondants.
+\item La valeur totale de la solution optimale.
+\end{itemize}
+Les affectations fictives doivent être identifiées séparément et ne doivent pas être comptabilisées dans le résultat réel.		
+
+	\section{Architecture générale du logiciel}
+Le logiciel est organisé autour de plusieurs fonctions ayant chacune une responsabilité précise.
+
+On distingue quatre grandes parties :
+\begin{enumerate}
+\item \textbf{Module de saisie et de validation}\\
+Il assure l'interaction avec l'utilisateur, la lecture des dimensions et la saisie de la matrice initiale.
+\item \textbf{Module de préparation des données}\\
+Il effectue les transformations nécessaires avant l'application de l'algorithme. Il comprend notamment la conversion des problèmes de maximisation et l'équilibrage des matrices rectangulaires.
+\item \textbf{Module de résolution}\\
+Il constitue le cœur du logiciel. Il réalise les réductions des lignes et des colonnes, recherche un couplage maximum de zéros indépendants, construit une couverture minimale et modifie la matrice lorsque cela est nécessaire.
+\item \textbf{Module d'affichage des résultats}\\
+Il permet de présenter l'affectation finale et de calculer la valeur de l'objectif à partir de la matrice initiale.
+\end{enumerate}
+
+	\section{Structures de données utilisées}
+Le programme utilise principalement les listes Python pour représenter les matrices et mémoriser les informations nécessaires à l'algorithme.\\
+
+Les principales structures sont :\\
+\texttt{Structure} : Rôle.\\
+\texttt{couts} : Matrice initiale saisie par l'utilisateur.\\
+\texttt{matrice} : Copie de la matrice utilisée pendant les calculs.\\
+\texttt{col\_vers\_ligne} : Indique la ligne affectée à chaque colonne.\\
+\texttt{visite} : Évite de revisiter une colonne pendant la recherche d'un chemin augmentant.\\
+\texttt{ligne\_marquee} : Mémorise les lignes marquées.\\
+\texttt{colonne\_marquee} : Mémorise les colonnes marquées.\\
+\texttt{affectation} : Contient les couples agent-tâche retenus.\\
+
+Il convient de préciser que les indices des listes commencent à zéro en Python. Lors de l'affichage, le programme ajoute une unité aux indices afin de présenter les numéros des agents et des tâches à partir de 1.
+
+	\section{Déroulement général du programme}
+Le déroulement global peut être résumé par les étapes suivantes :
+\begin{enumerate}
+\item Saisie du nombre d'agents et de tâches.
+\item Saisie de la matrice des coûts.
+\item Choix de l'objectif à optimiser.
+\item Transformation de la matrice en cas de maximisation.
+\item Équilibrage de la matrice si elle est rectangulaire.
+\item Application de la méthode hongroise.
+\item Identification des affectations réelles et fictives.
+\item Calcul et affichage du résultat final.
+
+
+\end{enumerate}
+
+%Vous pouvez insérer ici un deuxième organigramme, consacré cette fois au fonctionnement global de votre logiciel.\\
+
+%Il doit être différent de celui du chapitre 2 : le premier représente la méthode mathématique, tandis que le second représente le programme informatique, avec la saisie, la conversion, l'équilibrage et l'affichage.
+	\section{Gestion des cas particuliers}
+Le logiciel prévoit plusieurs situations particulières.
+\begin{itemize}
+\item \textbf{Matrice rectangulaire :} ajout de lignes ou de colonnes fictives de coût nul.
+\item \textbf{Maximisation :} transformation de la matrice initiale en matrice de minimisation.
+\item \textbf{Saisie incorrecte :} nouvelle demande de saisie après affichage d'un message d'erreur.
+\item \textbf{Solutions optimales multiples :} le programme retourne une solution optimale parmi celles qui existent.
+\end{itemize}
+
+Le choix d'un coût fictif nul repose sur l'hypothèse que les agents non affectés et les tâches non réalisées n'entraînent aucune pénalité. Une autre valeur doit être utilisée lorsque le contexte du problème impose une pénalité particulière.
+%↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Chapter 3 : Conception du logiciel↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
+
+
+%↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Chapter 4 : Implémentation du logiciel en Python↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
 \chapter{Implémentation du logiciel en Python}
+	\section{Environnement de développement}
+L'implémentation de notre projet a été réalisée à l'aide du langage \textbf{Python}, choisi pour sa simplicité syntaxique, sa lisibilité et sa capacité à manipuler efficacement les structures de données nécessaires à notre algorithme.\\
+
+Le programme utilise les fonctionnalités natives du langage, notamment les listes, les boucles, les conditions et les fonctions récursives. Aucune bibliothèque externe n'est nécessaire pour effectuer les calculs de la méthode hongroise.\\
+
+Cette approche permet de comprendre directement le fonctionnement des différentes étapes de l'algorithme sans dépendre d'une bibliothèque spécialisée de résolution de problèmes d'optimisation.
+	\section{Organisation du code}
+Le programme est divisé en plusieurs fonctions afin de séparer les différentes responsabilités et de faciliter la compréhension et la maintenance du code.\\
+Chaque fonction intervient dans une étape particulière du traitement.\\
+\texttt{Fonction :} Description.\\
+\texttt{lire\_entier() :} Assure la saisie et la validation des nombres entiers.\\
+\texttt{choisir\_objectif() :} Permet de choisir entre minimisation et maximisation.\\
+\texttt{convertir\_pour\_maximisation() :} Transforme une matrice de gains en matrice de coûts.\\
+\texttt{rendre\_carree() :} Équilibre une matrice rectangulaire.\\
+\texttt{trouver\_chemin() :} Recherche un chemin augmentant dans le graphe des zéros.\\
+\texttt{methode\_hongroise() :} Implémente le cœur de la méthode hongroise.\\
+\texttt{afficher\_matrice() :} Affiche les matrices pendant le déroulement du programme.\\
+
+Cette organisation rend le code plus modulaire et permet de tester certaines fonctionnalités indépendamment du programme principal.
+	\section{Implémentation des fonctions auxiliaires}
+\textbf{A. Fonction\texttt{lire\_entier}}\\
+Cette fonction permet de sécuriser la saisie des données.
+
+Elle utilise une boucle while afin de répéter la demande tant que l'utilisateur ne fournit pas une valeur entière valide.
+
+La conversion est effectuée à l'aide de int(). Une exception ValueError est interceptée lorsque la valeur saisie ne peut pas être convertie en entier.
+
+Pour les dimensions de la matrice, la fonction reçoit également un paramètre minimum=1, ce qui interdit les valeurs nulles et négatives.\\
+\textbf{B. Fonction\texttt{convertir\_pour\_maximisation()}}\\
+Cette fonction transforme une matrice de gains en une matrice de coûts équivalente.
+
+Elle commence par rechercher le plus grand élément de la matrice, puis applique la relation :
+\[
+c'_{ij}=C_{\max}-c_{ij}
+\]
+
+La nouvelle matrice est construite sans modifier la matrice initiale.\\
+\textbf{C. Fonction\texttt{rendre\_carree()}}\\
+Cette fonction permet de rendre carrée une matrice rectangulaire.
+
+Elle commence par créer une copie de la matrice initiale, puis compare son nombre de lignes à son nombre de colonnes.
+
+Si le nombre de lignes est supérieur au nombre de colonnes, elle ajoute des colonnes fictives contenant des zéros.
+
+Dans le cas contraire, elle ajoute des lignes fictives contenant également des zéros.
+	\section{Implémentation de la méthode hongroise}
+Cette partie constitue le cœur technique du projet.
+
+La fonction \texttt{methode\_hongroise()} reçoit une matrice carrée en entrée et commence par créer une copie de celle-ci afin de conserver les données initiales.\\
+\textbf{A. Réduction des lignes}\\
+Pour chaque ligne, le programme recherche le minimum à l'aide de \texttt{min()} et le soustrait à tous les éléments de cette ligne.
+
+Cette opération garantit l'existence d'au moins un zéro sur chaque ligne.\\
+\textbf{B. Réduction des colonnes}\\
+Le programme recherche ensuite le minimum de chaque colonne et le soustrait à tous les éléments correspondants.
+
+La matrice obtenue est une matrice réduite.\\
+\textbf{C. Recherche d'un couplage maximum}\\
+La fonction \texttt{trouver\_chemin()} utilise une approche récursive pour rechercher des chemins augmentants parmi les zéros de la matrice.
+
+Le tableau \texttt{col\_vers\_ligne} mémorise les affectations courantes. Lorsqu'une colonne est déjà occupée, le programme tente de réaffecter la ligne correspondante à une autre colonne.
+
+Le processus est répété pour chaque ligne afin d'obtenir un couplage maximum de zéros indépendants.\\
+\textbf{D. Construction de la couverture minimale}\\
+Lorsque le couplage ne permet pas d'affecter toutes les lignes, le programme construit une couverture minimale des zéros.
+
+Il commence par marquer les lignes qui ne possèdent aucune affectation, puis propage les marquages vers les colonnes contenant des zéros et vers les lignes associées aux colonnes déjà affectées.
+
+Cette opération permet de déterminer les lignes et les colonnes nécessaires pour couvrir tous les zéros.\\
+\textbf{E. Modification de la matrice}\\
+Si le nombre de lignes et de colonnes de couverture est inférieur à l'ordre de la matrice, le programme recherche le plus petit élément non couvert.
+
+Cet élément est ensuite soustrait aux cases non couvertes et ajouté aux cases situées à l'intersection de deux lignes de couverture.
+
+Les autres cases restent inchangées.
+
+La procédure reprend ensuite depuis la recherche d'un couplage maximum.\\
+
+\textbf{F. Détermination de la solution}\\
+Lorsque le nombre d'affectations devient égal à l'ordre de la matrice, le programme récupère les couples agent-tâche à partir du tableau \texttt{col\_vers\_ligne}.
+
+Les affectations sont ensuite triées avant d'être retournées.
+
+
+	\section{Traitement des matrices rectangulaires}
+
+Le traitement des matrices rectangulaires est assuré par la fonction \texttt{rendre\_carree()} avant l'application de la méthode hongroise.
+
+Le programme distingue deux situations :
+\begin{itemize}
+\item Si le nombre d'agents est supérieur au nombre de tâches, des colonnes fictives sont ajoutées.
+\item Si le nombre de tâches est supérieur au nombre d'agents, des lignes fictives sont ajoutées.
+\end{itemize}
+Après la résolution, les affectations fictives sont identifiées grâce aux indices de ligne et de colonne.
+
+Seules les affectations correspondant à des agents et des tâches réels sont prises en compte dans le calcul du résultat final.
+
+	\section{Traitement des problèmes de maximisation}
+
+Lorsque l'utilisateur choisit la maximisation, le programme appelle la fonction \\ \texttt{convertir\_pour\_maximisation()} avant d'équilibrer la matrice.
+
+La matrice transformée est ensuite traitée de la même manière qu'un problème de minimisation.
+
+Une fois l'affectation optimale obtenue, le programme revient à la matrice initiale pour calculer la somme des gains correspondants.
+
+Cette étape est essentielle, car la valeur obtenue sur la matrice transformée ne représente pas directement le gain maximal du problème initial.
+
+
+
+
+\section{Vue sur l'interface}
+\begin{figure}[H]
+\centering
+\includegraphics[height=1.3\textwidth]{images/viewinterface.png}
+\caption{Vue sur l'interface}
+\end{figure}
+
+	\section{Analyse de l'implémentation}
+L'implémentation présente plusieurs avantages, notamment sa modularité, sa lisibilité et sa capacité à traiter différentes configurations de problèmes d'affectation.
+
+La recherche des chemins augmentants repose sur une procédure récursive, tandis que les opérations sur la matrice utilisent principalement des boucles imbriquées.
+
+Il faut cependant distinguer la complexité de l'algorithme classique de celle de notre implémentation. En effet, le programme recalcule le couplage maximum depuis le début à chaque itération de la boucle principale. Cette organisation peut engendrer un coût de calcul supplémentaire par rapport aux versions optimisées de la méthode.
+
+La version actuelle est principalement destinée à illustrer et à mettre en pratique les principes de la méthode hongroise.
+
+%↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Chapter 4 : Implémentation du logiciel en Python↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
+
+ %↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Chapter 5 : Tests, résultats et Perspectives↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
 \chapter{Tests, résultats et Perspectives}
-\chapter{Conclusion générale}
+	\section{Stratégie de validation}
+Afin de vérifier le bon fonctionnement de notre implémentation, nous avons défini une série de tests couvrant les principales fonctionnalités du logiciel.
+
+L'objectif de ces tests est de vérifier la conformité des résultats obtenus avec les solutions théoriques attendues, tout en s'assurant que le programme prend correctement en charge les différentes configurations possibles.
+
+Les tests ont été organisés autour de plusieurs critères :
+\begin{itemize}
+\item La résolution des problèmes de minimisation.
+\item La résolution des problèmes de maximisation.
+\item Le traitement des matrices carrées.
+\item Le traitement des matrices rectangulaires.
+\item La gestion des affectations fictives.
+\item La gestion des saisies incorrectes.
+\end{itemize}
+\section{Tests de validation des entrées}
+Il est également nécessaire de vérifier le comportement du programme face à des saisies incorrectes.
+
+Vous pouvez considérer les situations suivantes :
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{ll}
+\toprule
+\textbf{Situation :} & \textbf{Comportement attendu}  \\
+\midrule
+Saisie d'un texte à la place d'un nombre& Affichage d'une erreur et nouvelle demande.\\
+Nombre d'agents égal à zéro& Refus de la valeur.\\
+Nombre de tâches négatif& 	Refus de la valeur.\\
+Choix différent de \texttt{min} ou \texttt{max}& Nouvelle demande du choix de l'objectif.\\
+Saisie d'un nombre décimal& Refus, puisque le programme actuel attend un entier.\\
 
 
+\bottomrule
+\end{tabular}
+\end{center}
+Ces tests permettent d'évaluer la robustesse de l'interface de saisie.
+	\section{Tests fonctionnels}
+\textbf{Test 1 : Problème de minimisation carré}
+
+Matrice :
+\[
+C=
+\begin{pmatrix}
+4&1\\
+2&3
+\end{pmatrix}
+\]
+
+Résultat attendu :
+\[
+A^*=\{(1,2),(2,1)\}
+\]
+
+\[
+Z_{\min}=1+2=\boxed{3}
+\]
+\begin{figure}[H]
+\centering
+\includegraphics[height=0.40\textwidth]{images/test1matrix.png}
+\caption{Matrice des coûts du test 1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=0.31\textwidth]{images/test1solution.png}
+\caption{Solution du test 1}
+\end{figure}
+
+\newpage
+
+\textbf{Test 2 : Problème de maximisation carré}
+
+Matrice :
+\[
+P=
+\begin{pmatrix}
+8&2\\
+5&7
+\end{pmatrix}
+\]
+
+Résultat attendu :
+\[
+A^*=\{(1,1),(2,2)\}
+\]
+
+\[
+Z_{\max}=8+7=\boxed{15}
+\]
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=0.40\textwidth]{images/test2matrix.png}
+\caption{Matrice des coûts du test 2}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=0.37\textwidth]{images/test2solution.png}
+\caption{Solution du test 2}
+\end{figure}
+
+\newpage
+
+\textbf{Test 3 : Matrice rectangulaire avec plus d'agents que de tâches}
+
+Matrice :
+\[
+C=
+\begin{pmatrix}
+4&1\\
+2&3\\
+1&5
+\end{pmatrix}
+\]
+
+Résultat attendu :
+\[
+A^*=\{(1,2),(3,1)\}
+\]
+
+\[
+Z_{\min}=1+1=\boxed{2}
+\]
+
+L'agent 2 reste non affecté.
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=0.50\textwidth]{images/test3matrix.png}
+\caption{Matrice des coûts du test 3}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=0.46\textwidth]{images/test3solution.png}
+\caption{Solution du test 3}
+\end{figure}
+
+\newpage
+
+\textbf{Test 4 : Matrice rectangulaire avec plus de tâches que d'agents}
+
+Matrice :
+\[
+C=
+\begin{pmatrix}
+5&1&4\\
+2&6&3
+\end{pmatrix}
+\]
+
+Résultat attendu :
+\[
+A^*=\{(1,2),(2,1)\}
+\]
+
+\[
+Z_{\min}=1+2=\boxed{3}
+\]
+
+La tâche 3 reste non affectée.
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=0.40\textwidth]{images/test4matrix.png}
+\caption{Matrice des coûts du test 4}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=0.42\textwidth]{images/test4solution.png}
+\caption{Solution du test 4}
+\end{figure}
+
+\newpage
+
+\textbf{Test 5 : Présence de plusieurs solutions optimales}
+
+Matrice :
+\[
+C=
+\begin{pmatrix}
+1&1\\
+1&1
+\end{pmatrix}
+\]
+
+Deux affectations distinctes sont possibles :
+\[
+A_1=\{(1,1),(2,2)\}
+\]
+
+\[
+A_2=\{(1,2),(2,1)\}
+\]
+
+Les deux donnent :
+\[
+Z_{\min}=\boxed{2}
+\]
+
+Ce test permet de vérifier que le programme retourne bien une solution optimale, même lorsque plusieurs solutions existent.
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=0.40\textwidth]{images/test5matrix.png}
+\caption{Matrice des coûts du test 5}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=0.34\textwidth]{images/test5solution.png}
+\caption{Solution du test 5}
+\end{figure}
+
+
+	
+	\section{Résultats obtenus}
+L'application de notre programme sur différents problèmes d'affectation permet de vérifier sa capacité à déterminer une solution optimale dans plusieurs configurations.
+
+Le premier exemple, présenté dans le chapitre 2, a permis d'obtenir une affectation optimale de coût total égal à 32.
+
+Les tests complémentaires portent sur les problèmes de minimisation et de maximisation, ainsi que sur les matrices rectangulaires nécessitant l'ajout de lignes ou de colonnes fictives.
+
+Les résultats doivent être comparés aux valeurs théoriques attendues afin de vérifier la correction des affectations et du calcul de l'objectif.
+
+Dans les cas où plusieurs solutions optimales existent, le programme peut retourner une seule des affectations possibles, sans nécessairement énumérer toutes les solutions.
+	\section{Analyse des performances}
+L'analyse des performances permet d'étudier l'évolution du temps d'exécution lorsque la dimension de la matrice augmente.
+
+Pour cela, on peut exécuter le programme sur plusieurs matrices carrées de dimensions différentes, puis mesurer le temps nécessaire à leur résolution.
+
+Ce test de performances a été réalisé sur une machine disposant de la configuration suivante :
+\begin{itemize}
+\item Processeur : Intel Core i7-13650HX.
+
+\item Mémoire vive (RAM) : 16 Go.
+
+\item Carte graphique : NVIDIA RTX 4050.
+\end{itemize}
+Il s'agit d'une configuration supérieure à la moyenne des PC ; les performances observées varient donc en fonction des capacités matérielles de la machine.
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{lccccc}
+        \toprule
+        \textbf{Dimension $n$ :} & \textbf{5} & \textbf{10} & \textbf{20} & \textbf{30} & \textbf{50} \\
+        \midrule
+        \textbf{Minimisation sans étapes} & $0.11$\,ms & $0.21$\,ms & $0.52$\,ms & $0.94$\,ms & $2.26$\,ms \\
+        \textbf{Maximisation sans étapes} & $0.14$\,ms & $0.36$\,ms & $1.05$\,ms & $1.28$\,ms & $2.42$\,ms \\
+        \textbf{Minimisation avec étapes} & $0.16$\,ms & $0.45$\,ms & $1.27$\,ms & $1.56$\,ms & $3.21$\,ms \\
+        \textbf{Maximisation avec étapes} & $0.21$\,ms & $0.52$\,ms & $1.43$\,ms & $1.73$\,ms & $3.87$\,ms \\
+        \bottomrule
+    \end{tabular}
+    \caption{Temps d'exécution moyens de notre code de la méthode hongroise.}
+\end{table}
+Ce tableau met en évidence une progression régulière des temps d'exécution avec la dimension $n$ (de $0,11\text{ ms}$ à $3,87\text{ ms}$), tout en confirmant le surcoût systématique induit par la maximisation et par l'enregistrement des étapes intermédiaires. 
+	\section{Limites du logiciel}
+Malgré les résultats obtenus, certaines limites doivent être prises en considération.
+
+Premièrement, le programme actuel utilise uniquement des valeurs entières pour les coûts, ce qui limite son utilisation lorsque les données du problème comportent des valeurs décimales.
+
+Deuxièmement, il retourne une seule solution optimale, sans chercher à énumérer toutes les affectations optimales possibles.
+
+Troisièmement, la gestion des affectations interdites n'est pas encore intégrée sous la forme d'une contrainte stricte permettant de garantir l'absence d'affectations interdites dans le résultat.
+
+Enfin, la recherche du couplage maximum est recalculée à chaque itération, ce qui peut augmenter le temps d'exécution lorsque la taille du problème devient importante.
+	\section{Perspectives d'amélioration}
+Plusieurs améliorations peuvent être envisagées pour faire évoluer le logiciel :
+\begin{itemize}
+\item \textbf{Prise en charge des nombres réels :} permettre l'utilisation de valeurs décimales dans les matrices.
+\item \textbf{Gestion des contraintes :} introduire un mécanisme fiable de représentation des affectations interdites et de détection des problèmes sans solution admissible.
+\item \textbf{Optimisation algorithmique :} améliorer la recherche des chemins augmentants et éviter les recalculs inutiles afin de réduire le temps d'exécution.
+\item \textbf{Recherche de solutions multiples :} développer une fonctionnalité permettant d'identifier plusieurs affectations optimales.
+\item \textbf{Exportation des résultats :} permettre l'enregistrement des matrices et des solutions dans des fichiers.
+\end{itemize}
+Ces améliorations permettraient d'élargir les possibilités d'utilisation du logiciel et de le rendre plus adapté aux problèmes pratiques.
+%↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Chapter 5 : Tests, résultats et Perspectives↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
+\vfill{}
+ %↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓Chapter 6 : Conclusion générale↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
+\chapter*{Conclusion générale}
+\addcontentsline{toc}{chapter}{Conclusion}
+
+Le présent projet avait pour objectif l'étude, la compréhension et
+l'implémentation de la méthode hongroise pour la résolution des
+problèmes d'affectation.\\
+
+Dans un premier temps, nous avons étudié le contexte historique
+et les fondements mathématiques de cette méthode, en nous
+intéressant notamment aux travaux de König, Egerváry, Kuhn et
+Munkres. Cette étude nous a permis de comprendre les propriétés
+qui garantissent la conservation de l'optimalité lors des
+transformations successives de la matrice des coûts.\\
+
+Nous avons ensuite présenté le fonctionnement de la méthode
+hongroise, en détaillant les réductions des lignes et des colonnes,
+la recherche des zéros indépendants, la construction d'une
+couverture minimale et les modifications nécessaires à
+l'obtention d'une affectation complète.\\
+
+La partie pratique de ce projet a consisté à traduire ces
+principes en un programme informatique développé en Python.
+L'implémentation réalisée permet de traiter des problèmes de
+minimisation et de maximisation, ainsi que des matrices carrées
+et rectangulaires grâce à l'ajout de lignes ou de colonnes fictives.\\
+
+Les différents tests effectués ont pour objectif de vérifier la
+conformité des résultats obtenus avec les solutions théoriques
+attendues et de mettre en évidence le comportement du programme
+dans différentes situations.\\
+
+Ce travail nous a ainsi permis de mettre en relation les notions
+théoriques étudiées en optimisation combinatoire et en
+programmation linéaire avec leur application informatique.
+Il nous a également permis de développer notre compréhension
+des algorithmes, de la manipulation des matrices et de la
+conception d'un programme structuré.\\
+
+Enfin, plusieurs améliorations restent envisageables,
+notamment la prise en charge des valeurs réelles, la gestion
+des affectations interdites, l'optimisation des performances
+et le développement d'une interface graphique.\\
+
+En définitive, ce projet nous a permis de mieux comprendre
+l'intérêt de la méthode hongroise comme outil de résolution
+des problèmes d'affectation et l'importance de l'algorithmique
+dans la mise en œuvre des méthodes mathématiques d'optimisation.
+%↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑Chapter 6 : Conclusion générale↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
+
+\chapter*{Bibliographie}
+\addcontentsline{toc}{chapter}{Bibliographie}
+
+\begin{enumerate}
+
+
+    \item Munkres, J. (1957).
+    \textit{Algorithms for the Assignment and Transportation Problems}.
+    Journal of the Society for Industrial and Applied Mathematics,
+    5(1), 32--38.
+    \url{https://doi.org/10.1137/0105003}
+
+	% --- Historique : Kőnig, Egerváry, Kuhn ---
+
+	\item Kőnig, D. (1936). \textit{Theorie der endlichen und unendlichen Graphen}.
+	Akademische Verlagsgesellschaft, Leipzig.
+
+	\item Egerváry, J. (1931). Matrixok kombinatorikus tulajdonságairól.
+	\textit{Matematikai és Fizikai Lapok}, 38, 16--28.
+
+	\item Kuhn, H. W. (1956). Variants of the Hungarian Method for Assignment Problems.
+	\textit{Naval Research Logistics Quarterly}, 3(4), 253--258.
+	\url{https://doi.org/10.1002/nav.3800030404}
+
+\item Kuhn, H. W. (2012). A tale of three eras: The discovery and rediscovery of the Hungarian Method.
+	\textit{European Journal of Operational Research}, 219(3), 641--651.
+	\url{https://doi.org/10.1016/j.ejor.2011.11.008}
+
+% --- Améliorations vers O(n^3) ---
+	\item Dinitz, E. A. et Kronrod, M. A. (1969). An algorithm for the solution of the assignment problem.
+	\textit{Soviet Mathematics Doklady}, 10, 1324--1326.
+
+	\item Tomizawa, N. (1971). On some techniques useful for solution of transportation network problems.
+	\textit{Networks}, 1(2), 173--194.
+	\url{https://doi.org/10.1002/net.3230010206}
+
+	\item Edmonds, J. et Karp, R. M. (1972). Theoretical improvements in algorithmic efficiency for network flow problems.
+	\textit{Journal of the ACM}, 19(2), 248--264.
+	\url{https://doi.org/10.1145/321694.321699}
+
+	\item Lawler, E. L. (1976). \textit{Combinatorial Optimization: Networks and Matroids}.
+	Holt, Rinehart and Winston, New York.
+
+% --- Ouvrages de référence ---
+	\item Burkard, R., Dell'Amico, M. et Martello, S. (2012).
+	\textit{Assignment Problems} (édition révisée). SIAM, Philadelphie.
+	\url{https://doi.org/10.1137/1.9781611972238}
+
+	\item Hillier, F. S. et Lieberman, G. J. (2021).
+	\textit{Introduction to Operations Research} (11\textsuperscript{e} éd.). McGraw-Hill, New York.
+
+
+
+    \item Python Software Foundation.
+    \textit{The Python Language Reference}.
+    Documentation officielle Python.
+    \url{https://docs.python.org/3/reference/}
+
+    \item Python Software Foundation.
+    \textit{Tkinter -- Python Interface to Tcl/Tk}.
+    Documentation officielle Python.
+    \url{https://docs.python.org/3/library/tkinter.html}
+
+    \item LaTeX Project Team.
+    \textit{LaTeX Documentation}.
+    \url{https://www.latex-project.org/help/documentation/}
+
+	\item Harvard Writing Project.
+	\textit{Writing Guides}.
+	Harvard University.
+	\url{https://writingproject.fas.harvard.edu/pages/writing-guides}
+	
+	\item Associate Editors of Mathematical Reviews and zbMATH (2020).
+	\textit{Mathematics Subject Classification 2020 (MSC2020)}.
+	\url{https://msc2020.org/MSC_2020.pdf}
+
+\end{enumerate}
+
+\appendix
+
+\chapter{Code source complet}
+
+\lstinputlisting{code-source/codesource.py}
+
+\chapter{Code de l'interface}
+
+\lstinputlisting{code-source/interface22.py}
 
 \end{document}
