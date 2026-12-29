@@ -43,8 +43,8 @@ Ce projet étudie et implémente la méthode hongroise, qui résout ce problème
 Prérequis : Python 3 (Tkinter est inclus dans la plupart des distributions Python).
 
 ```bash
-git clone https://github.com/<MORXCC>/<affectation-problem-hungarian-method-python>.git
-cd <affectation-problem-hungarian-method-python>
+git clone https://github.com/MORXCC/affectation-problem-hungarian-method-python.git
+cd affectation-problem-hungarian-method-python
 ```
 
 **Version console**
@@ -75,7 +75,7 @@ python interface22.py
 │   └── ... #toutes les images utilisées dans le rapport et le README
 ├── Affectascience.exe   # fichier executable
 ├── RAPPORT.pdf   # Rapport complet
-├── RAPPORT.tex   # Rapport complet
+├── RAPPORT.tex   # Rapport complet latex
 └── README.md
 ```
 
