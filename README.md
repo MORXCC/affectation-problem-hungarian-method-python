@@ -269,6 +269,6 @@ Les temps varient selon la machine. La maximisation et l'enregistrement des éta
 
 **Réalisé par :** SALMI Alae, MORO Ahmed, KASMI Ilyass, OMARI Firdawss, CHEKRANI Wissal, MELHAOUI Ibtihal, AZOUAOU Mustapha, BERRAGHDECH Mohamed, BERRANEB Mohamed Essadik.
 
-**Encadré par :** M. Dr. MBARKI Abderrahim.
+**Encadré par :** [M. Dr. MBARKI Abderrahim](https://www.researchgate.net/profile/Abderrahim-Mbarki).
 
 **Filière :** IDSCC, 3ème année (3ème/5), année universitaire 2026–2027.
